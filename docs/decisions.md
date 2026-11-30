@@ -1,0 +1,90 @@
+# Decision log
+
+## 001: Evaluation before features
+A retrieval baseline and a reproducible evaluation script come before any UI. Every later
+change is reported as a before/after number on the same split.
+
+## 002: TRAIN for tuning, DEV for reporting
+TechQA IDs carry their split (`TRAIN_*`, `DEV_*`). Parameters and prompts are tuned on
+TRAIN only, so the DEV numbers are not inflated by test-set tuning.
+
+## 003: BM25 tokenizer keeps versions and codes intact
+Technical questions depend on strings like `4.1.1.1`, `E42`, `WAS-8.5`. A default `\w+`
+tokenizer splits these into single digits. The custom pattern keeps them as one token.
+Whether this actually helps is an open experiment (compare against the default tokenizer).
+
+## 004: bm25s instead of rank_bm25
+rank_bm25 scores every document in Python per query (slow on 28k docs). bm25s uses
+sparse matrices: 6 s to index, <1 ms per query.
+
+## 005: Chunking: 200-word windows, 40-word overlap, title on every chunk
+Docs are median 385 words but up to 27k; embedding models truncate around 512 tokens, so
+whole-doc embeddings would ignore most of long docs. 200 words (~300 tokens) fits the model,
+overlap keeps sentences that cross a boundary, and the title gives context to middle chunks.
+Result: 86,670 chunks. Chunk size is an open experiment.
+
+## 006: Document score = best chunk score
+The benchmark grades documents, so chunk hits are aggregated by max. (Sum/mean are alternatives.)
+
+## 007: First embedding model: BAAI/bge-small-en-v1.5 (local, free)
+Small (33M params, 384 dims), strong on English retrieval benchmarks, fast on an M1 GPU.
+multilingual-e5-small is registered for the German/English experiment later.
+One table per model (`emb_<model>`) so models are compared on identical chunks.
+
+## 008: Hybrid via Reciprocal Rank Fusion (k=60)
+BM25 scores and cosine similarities live on different scales; RRF fuses ranks instead,
+needs no tuning to start, and is the standard hybrid baseline.
+
+## 009: Postgres on port 5433
+A separate local Postgres already uses 5432 on the dev machine; the Docker DB is mapped
+to 5433 to avoid touching it.
+
+## 010: Cross-encoder reranking rejected (for now): it did not help on TechQA
+Setup: hybrid top-30 documents -> each represented by its first 3 chunks + up to 2
+vector-matched chunks -> cross-encoder scores (question, passage) -> doc = best passage.
+Selected on TRAIN, as per 002.
+
+| TRAIN | R@1 | R@5 | MRR@10 | p50 latency (M1) |
+|---|---|---|---|---|
+| Hybrid (all 450) | 0.471 | 0.638 | 0.543 | ~30 ms |
+| + MiniLM-L6 reranker (all 450) | 0.449 | 0.640 | 0.528 | 1.4 s |
+| Hybrid (first 150) | 0.427 | 0.613 | 0.508 | ~30 ms |
+| + bge-reranker-base (first 150) | 0.387 | 0.613 | 0.485 | 12.7 s |
+
+Both rerankers move the gold document up about as often as down (MiniLM: 83 better /
+86 worse; bge-base: 32 / 36). Question length is not the cause (median 70 tokens, 4% > 256).
+Likely causes, still to test:
+1. Domain mismatch: both models are trained on MS MARCO web queries, not support forums.
+2. Passage selection: BM25 scores the whole document; the reranker sees at most 5 chunks
+   and may never see the part that matched.
+3. Rank fusion: a pure reranker score discards the first-stage evidence.
+Decision: the default pipeline stays **hybrid without reranker**. Reranking stays in the
+code as an option. Revisit with (a) fusing reranker and hybrid ranks, (b) an LLM reranker,
+(c) a reranker fine-tuned on TechQA TRAIN.
+
+## 011: Answer generation: local model + prompt chosen on a 40-question TRAIN sample
+Pipeline: hybrid top-3 docs -> per doc first 2 chunks + best vector chunk -> numbered
+sources -> LLM answers with citations or abstains. Same 40 seeded TRAIN questions
+(26 answerable, 14 unanswerable) for every variant.
+
+| Variant | Answers answerable | Abstains on unanswerable | Decision acc. | Note |
+|---|---|---|---|---|
+| qwen3:4b, v1 JSON schema | 19% | 57% | 33% | worse than chance |
+| qwen3:4b, v2 evidence-first JSON | 0% | 100% | 35% | empty JSON under constrained decoding |
+| qwen3:4b, v3 labelled text | 0% | 100% | 35% | reasons out loud, never reaches the format (512-token cap) |
+| qwen3:4b, thinking + JSON (2 questions) | correct | – | – | 85–142 s per question: too slow |
+| qwen3:4b-instruct, v1 JSON | 81% | 14% | 58% | answers almost everything |
+| **qwen3:4b-instruct, v3 labelled text** | **65%** | **43%** | **58%** | chosen |
+
+Why v3 over v1 at equal accuracy: in support, a confident wrong answer costs more than
+"not found". v1 answered 12/14 unanswerable questions; v3 answered 8/14.
+
+Lessons:
+1. Look at raw model output before launching batch runs (v2/v3 on qwen3:4b wasted runs).
+2. Small *reasoning* models ignore format instructions; use the instruct variant, or let
+   them think (too slow on an M1).
+3. Forced JSON (constrained decoding) can collapse a small model to empty fields.
+4. Always cap output tokens (`num_predict`): one runaway reply hit a 10-minute timeout.
+5. Retrieval is the bottleneck: gold doc in context for only 58% of the sample. When it
+   is, v3 answers 11/15 and cites the gold doc in 10. When it isn't, v3 still answers 6/11,
+   which is the main source of wrong answers.

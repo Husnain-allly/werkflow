@@ -1,0 +1,1085 @@
+{
+  "llm": "qwen3:4b",
+  "retriever": "hybrid-bge-small-en",
+  "top_docs": 3,
+  "prompt": "v3",
+  "split": "TRAIN",
+  "summary": {
+    "n_questions": 40,
+    "n_answerable": 26,
+    "n_unanswerable": 14,
+    "answer_rate_on_answerable": 0.0,
+    "abstain_rate_on_unanswerable": 1.0,
+    "answerable_decision_accuracy": 0.35,
+    "gold_in_context_rate": 0.5769,
+    "answer_rate_when_gold_in_context": 0.0,
+    "cites_gold_when_answered": 0.0,
+    "citation_precision_when_answered": 0.0,
+    "errors": 0,
+    "hit_length_cap": 40,
+    "invalid_citation_answers": 0,
+    "token_f1_answerable": 0.0,
+    "token_f1_when_answered": 0.0,
+    "seconds": {
+      "p50": 44.05,
+      "p95": 62.16
+    },
+    "prompt_tokens_mean": 2601,
+    "output_tokens_mean": 512
+  },
+  "timestamp": "2026-11-29T20:00:13+00:00",
+  "per_question": [
+    {
+      "id": "TRAIN_Q114",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "CVEID: CVE-2016-0394 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-0394]\nDESCRIPTION: IBM Integration Bus and WebSphere Message broker set incorrect permissions for an object, which could allow a local attacker to manipulate certain files. \nCVSS Base Score: 4\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/112643 [https://exchange.xforce.ibmcloud.com/vulnerabilities/112643] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)",
+      "context_docs": [
+        "swg21985013",
+        "swg21995532",
+        "swg21961734"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21985013"
+      ],
+      "prompt_tokens": 4553,
+      "output_tokens": 512,
+      "seconds": 61.75
+    },
+    {
+      "id": "TRAIN_Q025",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21671740",
+        "swg21283827",
+        "swg21999967"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2259,
+      "output_tokens": 512,
+      "seconds": 32.43
+    },
+    {
+      "id": "TRAIN_Q281",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21692150",
+        "swg21681722",
+        "swg21691284"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 1440,
+      "output_tokens": 512,
+      "seconds": 28.7
+    },
+    {
+      "id": "TRAIN_Q250",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Please contact Oracle support and apply the Patch:17501296",
+      "context_docs": [
+        "swg21664126",
+        "swg21989918",
+        "swg21991296"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21664126"
+      ],
+      "prompt_tokens": 822,
+      "output_tokens": 512,
+      "seconds": 29.87
+    },
+    {
+      "id": "TRAIN_Q228",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "To use the reclaimable storage feature, make sure to create the DMS or automatic storage tablespaces in DB2 Version 9.7 or later.",
+      "context_docs": [
+        "swg21993613",
+        "swg21407883",
+        "swg21442682"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21438047"
+      ],
+      "prompt_tokens": 2540,
+      "output_tokens": 512,
+      "seconds": 40.88
+    },
+    {
+      "id": "TRAIN_Q142",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21295634",
+        "swg21506678",
+        "swg21662595"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2067,
+      "output_tokens": 512,
+      "seconds": 38.58
+    },
+    {
+      "id": "TRAIN_Q104",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "To resolve this issue, use the SCA.recycleDestinations custom Java\u2122 virtual machine (JVM) property for the module. Set the property to false to preserve SCA destinations.",
+      "context_docs": [
+        "swg21403984",
+        "swg27020512",
+        "swg21639375"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21639375"
+      ],
+      "prompt_tokens": 2189,
+      "output_tokens": 512,
+      "seconds": 39.73
+    },
+    {
+      "id": "TRAIN_Q558",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg1PI50051",
+        "swg1PI51080",
+        "swg1PI54863"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2246,
+      "output_tokens": 512,
+      "seconds": 40.66
+    },
+    {
+      "id": "TRAIN_Q089",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "CVEID:CVE-2015-2613 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-2613]\nDESCRIPTION:An unspecified vulnerability and Java SE Embedded related to the JCE component could allow a remote attacker to obtain sensitive information.\nCVSS Base Score: 5\nCVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/104734 [https://exchange.xforce.ibmcloud.com/vulnerabilities/104734]for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (AV:N/AC:L/Au:N/C:P/I:N/A:N)",
+      "context_docs": [
+        "swg21965955",
+        "swg21972124",
+        "swg21701245"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21965955"
+      ],
+      "prompt_tokens": 3345,
+      "output_tokens": 512,
+      "seconds": 48.95
+    },
+    {
+      "id": "TRAIN_Q432",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg22011153",
+        "swg21621978",
+        "swg1PK22395"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2417,
+      "output_tokens": 512,
+      "seconds": 41.26
+    },
+    {
+      "id": "TRAIN_Q032",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg1PM01634",
+        "swg1PM34525",
+        "swg1PK66393"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 4347,
+      "output_tokens": 512,
+      "seconds": 60.08
+    },
+    {
+      "id": "TRAIN_Q030",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Yes, if a Certificate Authority(CA) signs a certificate using SHA2(SHA-256), IBM Websphere DataPower SOA Appliance can validate CA's signature on the certificate while building trust chain from the DataPower ValCred.",
+      "context_docs": [
+        "swg21967220",
+        "swg21418982",
+        "swg21651069"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21406783"
+      ],
+      "prompt_tokens": 1238,
+      "output_tokens": 512,
+      "seconds": 33.26
+    },
+    {
+      "id": "TRAIN_Q095",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg22014521",
+        "nas8N1022521",
+        "swg27008725"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2645,
+      "output_tokens": 512,
+      "seconds": 44.04
+    },
+    {
+      "id": "TRAIN_Q223",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Because of the code change in V10.1 GA, the off-line backup command could be blocked for short period of time while connect database command is executed.",
+      "context_docs": [
+        "swg21979667",
+        "swg1IC64509",
+        "swg21980030"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21979667"
+      ],
+      "prompt_tokens": 3167,
+      "output_tokens": 512,
+      "seconds": 48.44
+    },
+    {
+      "id": "TRAIN_Q238",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg22012039",
+        "swg22011695",
+        "swg22009250"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 3579,
+      "output_tokens": 512,
+      "seconds": 51.81
+    },
+    {
+      "id": "TRAIN_Q517",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Uncheck the Approval box and the S-TAPs should start connecting .",
+      "context_docs": [
+        "swg22009818",
+        "swg21684016",
+        "swg21660372"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22009818"
+      ],
+      "prompt_tokens": 1745,
+      "output_tokens": 512,
+      "seconds": 40.91
+    },
+    {
+      "id": "TRAIN_Q027",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "The JDBC driver does not meet WebSphere Portal v8's prerequisites.",
+      "context_docs": [
+        "swg21611699",
+        "swg21633965",
+        "swg21672698"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21611699"
+      ],
+      "prompt_tokens": 3165,
+      "output_tokens": 512,
+      "seconds": 54.78
+    },
+    {
+      "id": "TRAIN_Q574",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "CVEID: CVE-2017-1126 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-1126]\nDESCRIPTION: IBM Integration Bus and WebSphere Message Broker could allow an unauthorized user to obtain sensitive information about software versions, which could lead to further attacks.\nCVSS Base Score: 5.3\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/121341 [https://exchange.xforce.ibmcloud.com/vulnerabilities/121341] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)",
+      "context_docs": [
+        "swg22008470",
+        "swg22005382",
+        "swg22005566"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22008470"
+      ],
+      "prompt_tokens": 4042,
+      "output_tokens": 512,
+      "seconds": 62.16
+    },
+    {
+      "id": "TRAIN_Q203",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Configure a server daemon to listen and capture the DataPower devices events.",
+      "context_docs": [
+        "swg1IT19589",
+        "swg21454483",
+        "swg21269136"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21269136"
+      ],
+      "prompt_tokens": 2622,
+      "output_tokens": 512,
+      "seconds": 45.72
+    },
+    {
+      "id": "TRAIN_Q429",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "IBM DB2 Universal JDBC Provider (XA) from DB2 z/OS (type 4) Version and future fix packs All Applicable AIX OS Requires APAR PK93123 for DB2 on z/OS V8.1 and V9.1. You can obtain the fix from DB2 on z/OS support or IBMLINK.",
+      "context_docs": [
+        "swg21686541",
+        "swg21462154",
+        "swg21611699"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg27020885"
+      ],
+      "prompt_tokens": 2194,
+      "output_tokens": 512,
+      "seconds": 42.19
+    },
+    {
+      "id": "TRAIN_Q225",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "To resolve the issue increase the was.notification.timeout to 1200 (seconds) in WP DeploymentService either from WebSphere Admin Console or Dmgr. \nIf the property is not listed under custom properties, please add the above property.\n\nRe-run the upgrade-profile task to proceed with migration.",
+      "context_docs": [
+        "swg21690482",
+        "swg21884042",
+        "swg21578509"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21569953"
+      ],
+      "prompt_tokens": 3744,
+      "output_tokens": 512,
+      "seconds": 58.17
+    },
+    {
+      "id": "TRAIN_Q459",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg22011680",
+        "swg22011500",
+        "swg22009250"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 4174,
+      "output_tokens": 512,
+      "seconds": 107.36
+    },
+    {
+      "id": "TRAIN_Q284",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21589513",
+        "swg21589902",
+        "swg21589514"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2938,
+      "output_tokens": 512,
+      "seconds": 56.88
+    },
+    {
+      "id": "TRAIN_Q006",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "CVEID: CVE-2017-3156 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3156]\nDESCRIPTION: Apache CXF could provide weaker than expected security, caused by the failure to use the OAuth2 Hawk and JOSE MAC Validation code. A remote attacker could exploit this vulnerability using timing attacks to obtain sensitive information.\nCVSS Base Score: 5.9\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/130249 [https://exchange.xforce.ibmcloud.com/vulnerabilities/130249] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+      "context_docs": [
+        "swg22014078",
+        "swg22011984",
+        "swg22003397"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22008493"
+      ],
+      "prompt_tokens": 4237,
+      "output_tokens": 512,
+      "seconds": 66.85
+    },
+    {
+      "id": "TRAIN_Q163",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "IBM Content Navigator is not vulnerable to the Apache Struts 2.x Vulnerability.",
+      "context_docs": [
+        "swg22000583",
+        "swg22001186",
+        "swg22009136"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22000563"
+      ],
+      "prompt_tokens": 679,
+      "output_tokens": 512,
+      "seconds": 31.38
+    },
+    {
+      "id": "TRAIN_Q348",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Run the db2updvnn command according to the db2level of your monitored database: \n\n- For DB2 V9.7 run db2updv97 [https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V10.1 run db2updv10 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V10.5 run db2updv105 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V11.1 run db2updv111 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command",
+      "context_docs": [
+        "swg21983739",
+        "swg21984534",
+        "swg21979616"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21983739"
+      ],
+      "prompt_tokens": 1915,
+      "output_tokens": 512,
+      "seconds": 43.44
+    },
+    {
+      "id": "TRAIN_Q159",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "The version of the IBM FileNet Content Search Services client files that are included in the IBM FileNet Content Platform Engine must match the version IBM FileNet Content Search Services server. Please check the readme files for your installed IBM FileNet Content Platform Engine and IBM FileNet Content Search Services fix packs as they will include fix pack requirements.",
+      "context_docs": [
+        "swg22002444",
+        "swg27044022",
+        "swg21983805"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22002444"
+      ],
+      "prompt_tokens": 3247,
+      "output_tokens": 512,
+      "seconds": 52.48
+    },
+    {
+      "id": "TRAIN_Q220",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21627010",
+        "swg21449660",
+        "swg1RS02298"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2559,
+      "output_tokens": 512,
+      "seconds": 44.19
+    },
+    {
+      "id": "TRAIN_Q344",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21419235",
+        "swg21432275",
+        "swg21381220"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2998,
+      "output_tokens": 512,
+      "seconds": 48.48
+    },
+    {
+      "id": "TRAIN_Q094",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg27016582",
+        "swg27016507",
+        "swg27016581"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2214,
+      "output_tokens": 512,
+      "seconds": 44.78
+    },
+    {
+      "id": "TRAIN_Q389",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Please see the list below. It is strongly recommended to review the platform information on IBM Software Product Compatibility Reports [http://publib.boulder.ibm.com/infocenter/prodguid/v1r0/clarity/index.jsp]. The installation of IBM SPSS Statistics software on Apple Macintosh OSX operating systems requires an Intel processor.",
+      "context_docs": [
+        "swg21507587",
+        "swg1PM81098",
+        "swg21903203"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21507587"
+      ],
+      "prompt_tokens": 3522,
+      "output_tokens": 512,
+      "seconds": 52.03
+    },
+    {
+      "id": "TRAIN_Q099",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "",
+      "reference": "-",
+      "context_docs": [
+        "swg21592060",
+        "swg21591800",
+        "swg21590082"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 3400,
+      "output_tokens": 512,
+      "seconds": 50.98
+    },
+    {
+      "id": "TRAIN_Q367",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "If this is a new server where Datacap has never been run and encryption has not been set up at all, follow the instructions at Exporting encryption keys [http://www.ibm.com/support/knowledgecenter/SSZRWV_9.0.1/com.ibm.dc.install.doc/dcain011_copyto_cs1.htm].\n\n\nIf this is an existing server or a new server where the previous steps have been completed, distribute the dc_ktf.xml file to the client folder for all clients that will be used following the instructions at Importing encryption keys to Datacap computers",
+      "context_docs": [
+        "swg21503322",
+        "swg21973739",
+        "swg21996187"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21968549"
+      ],
+      "prompt_tokens": 2363,
+      "output_tokens": 512,
+      "seconds": 46.92
+    },
+    {
+      "id": "TRAIN_Q352",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "The only complete solution at this time is to not process unicode characters that are not valid in XML. This can be done by not importing data fields that might contain such characters or by purging such characters from the incoming data source.",
+      "context_docs": [
+        "swg27024018",
+        "swg21434084",
+        "swg21512555"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21425772"
+      ],
+      "prompt_tokens": 2386,
+      "output_tokens": 512,
+      "seconds": 42.65
+    },
+    {
+      "id": "TRAIN_Q270",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "To work around the limitation, when you add people from the clipboard, add fewer than 1000 people at one time.",
+      "context_docs": [
+        "swg27046675",
+        "swg1HE12432",
+        "swg1HE12427"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg27046675"
+      ],
+      "prompt_tokens": 1896,
+      "output_tokens": 512,
+      "seconds": 41.54
+    },
+    {
+      "id": "TRAIN_Q044",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "For installation & licensing issues on Student version and Graduate pack, contact your vendor.",
+      "context_docs": [
+        "swg21968944",
+        "swg21976219",
+        "swg21483046"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21592093"
+      ],
+      "prompt_tokens": 1887,
+      "output_tokens": 512,
+      "seconds": 38.08
+    },
+    {
+      "id": "TRAIN_Q470",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "IBM Content Navigator disables the Log Out option under SSO environments. However, under some SSO environments or desktop load scenarios, such as SPNEGO/Kerberos on a WebLogic Application Server, IBM Content Navigator enables the Log Out option.\n\n\n\n\nIf the Log Out option is enabled but does not work correctly in your SSO environment, you can remove the Log Out option by customizing the banner user session context menu that is used by your desktop configuration.",
+      "context_docs": [
+        "swg21599402",
+        "swg21599394",
+        "swg21645717"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg27042940"
+      ],
+      "prompt_tokens": 770,
+      "output_tokens": 512,
+      "seconds": 32.77
+    },
+    {
+      "id": "TRAIN_Q549",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Use the commands shown below to verify you have them installed, otherwise contact your Linux system administrator and installt these required libraries.",
+      "context_docs": [
+        "swg21985630",
+        "swg21288640",
+        "swg21619205"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21985630"
+      ],
+      "prompt_tokens": 1958,
+      "output_tokens": 512,
+      "seconds": 39.01
+    },
+    {
+      "id": "TRAIN_Q127",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "In almost every event, this error is caused by a connection failure.\nThe error is correct, the service did not receive any response headers or data. The key to help confirm this is to increase the log level to debug. This will allow you to see the network debug errors around the context of the service error.",
+      "context_docs": [
+        "swg21292808",
+        "swg21469404",
+        "swg21673208"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21292808"
+      ],
+      "prompt_tokens": 1985,
+      "output_tokens": 512,
+      "seconds": 39.47
+    },
+    {
+      "id": "TRAIN_Q387",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "\"When using compressed references, the size of the field used in the Java object for the Class Pointer and the Monitor/Lock is 32 bits instead of the 64bits that would be available in non-compressed mode. Because we are using 32 bits to store the location of these, and they are located in native (non-Java heap) memory, they must be allocated in the first 4GB of the address space - the maximum range we can address with the 32 bits.\" ~IBM Java Development Team \n\nIf the Java heap itself is small (-Xmx), the JVM may allocate it in the lower 4GB of address space along with the Class Pointers and Monitors/Locks. If these Class Pointers, Monitors/Locks and Java heap (if included) cannot fit in the lower 4GB, a native out of memory (NOOM) [http://www.ibm.com/developerworks/library/j-nativememory-linux/] will be thrown.",
+      "context_docs": [
+        "swg2C1000012",
+        "swg21701446",
+        "swg21617028"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21660890"
+      ],
+      "prompt_tokens": 2558,
+      "output_tokens": 512,
+      "seconds": 44.05
+    }
+  ]
+}
