@@ -65,3 +65,35 @@ def test_parse_garbage_is_abstention():
     from werkflow.rag import parse_labelled_reply
 
     assert parse_labelled_reply("I am not sure.")["answerable"] is False
+
+
+def test_gate_blocks_llm_when_confidence_low(monkeypatch):
+    import werkflow.gate as gate_mod
+    from werkflow.gate import FEATURES, Gate
+
+    monkeypatch.setattr(gate_mod, "retrieval_features", lambda q, b, v: {f: 0.0 for f in FEATURES})
+    n = len(FEATURES)
+
+    class ExplodingLLM:
+        def chat_json(self, *a):
+            raise AssertionError("LLM must not be called when the gate blocks")
+
+        chat_text = chat_json
+
+    low = Gate([0.0] * n, [1.0] * n, [0.0] * n, intercept=-5.0, threshold=0.5)  # p ~ 0.007
+    out = FakePipeline(None, None, ExplodingLLM(), gate=low, gate_retrievers=(None, None)).answer("q")
+    assert out.gated and not out.answerable and out.gate_probability < 0.5
+
+    high = Gate([0.0] * n, [1.0] * n, [0.0] * n, intercept=5.0, threshold=0.5)
+    ok = FakeLLM({"answerable": True, "answer": "do X", "citations": [1]})
+    out = FakePipeline(None, None, ok, prompt="v1", gate=high, gate_retrievers=(None, None)).answer("q")
+    assert out.answerable and not out.gated
+
+
+def test_gate_roundtrip(tmp_path):
+    from werkflow.gate import FEATURES, Gate
+
+    n = len(FEATURES)
+    g = Gate([1.0] * n, [2.0] * n, [0.5] * n, 0.1, 0.4)
+    g.save(tmp_path / "g.json")
+    assert Gate.load(tmp_path / "g.json") == g

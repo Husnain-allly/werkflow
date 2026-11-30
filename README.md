@@ -53,6 +53,21 @@ missed. The two biggest levers are (1) retrieval recall and (2) better abstentio
 retrieved evidence is weak. A 4B local model is also a deliberate lower bound; API models
 are compared next.
 
+### Stricter "I don't know": retrieval-confidence gate
+
+Before calling the LLM, a small classifier (trained on TRAIN) checks whether retrieval
+looks trustworthy, e.g. whether BM25 and vector search agree. If not, the system abstains
+instantly. Same DEV questions, same LLM outputs ([decision 012](docs/decisions.md)):
+
+| DEV (310) | LLM only | **Gate + LLM** |
+|---|---|---|
+| Answers citing the gold document | 42.9% | **53.3%** |
+| Abstains on unanswerable questions | 59.3% | **84.0%** |
+| Answers on answerable questions | 62.5% | 42.5% |
+| LLM calls skipped | 0 | **54%** |
+
+Fewer wrong answers and half the LLM cost, at the price of answering fewer questions.
+
 ## Benchmark
 
 [NVIDIA TechQA-RAG-Eval](https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval) (Apache-2.0):
@@ -68,6 +83,7 @@ python scripts/download_techqa.py          # ~46 MB
 python scripts/eval_retrieval.py --split DEV
 python scripts/ask.py                      # ask your own questions (needs Docker + Ollama)
 python scripts/eval_answers.py --split DEV  # end-to-end answer evaluation (~2 h on an M1)
+python scripts/tune_gate.py                 # train the confidence gate on TRAIN, measure on DEV
 pytest
 ```
 
@@ -82,6 +98,7 @@ src/werkflow/
   data/        dataset loaders
   retrieval/   retrievers: bm25, vector (pgvector), hybrid (RRF), rerank (optional)
   rag.py       passage selection, prompts, grounded answer or abstain
+  gate.py      retrieval-confidence gate (abstain before the LLM)
   llm.py       local LLM client (Ollama)
   eval/        metrics
 scripts/       runnable experiments

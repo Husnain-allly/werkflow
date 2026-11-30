@@ -88,3 +88,30 @@ Lessons:
 5. Retrieval is the bottleneck: gold doc in context for only 58% of the sample. When it
    is, v3 answers 11/15 and cites the gold doc in 10. When it isn't, v3 still answers 6/11,
    which is the main source of wrong answers.
+
+## 012: Retrieval-confidence gate before the LLM
+Problem (011): more than half of all answers did not cite the gold document, mostly
+answers to unanswerable questions (61/150) or answers from wrong documents (23/52).
+
+Gate: logistic regression on 7 retrieval signals (`src/werkflow/gate.py`) predicting
+"gold document is in the LLM's context". Trained and thresholded on TRAIN only
+(threshold 0.41, max balanced accuracy). AUC: TRAIN 0.818, DEV 0.754. Strongest signal:
+BM25 and vector search agreeing on the top 3 documents (`overlap_top3`).
+
+The gate runs before the LLM, so its DEV effect is computed exactly from the saved DEV
+LLM outputs (no re-run needed):
+
+| DEV (310) | LLM only | Gate + LLM |
+|---|---|---|
+| Answers given | 161 | 92 |
+| Answers citing the gold doc (precision) | 42.9% | 53.3% |
+| Abstains on unanswerable | 59.3% | 84.0% |
+| Answers on answerable | 62.5% | 42.5% |
+| Answer/abstain decision accuracy | 61.0% | 62.6% |
+| LLM calls skipped | 0 | 168 (54%) |
+
+Trade-off: 20 fewer correct answers (69 -> 49) in exchange for 52 fewer wrong ones and
+half the LLM calls. For support, "not found, check the manual" is cheaper than a confident
+wrong answer, so the gate is on by default. The threshold is a product dial: raising it
+to 0.6 on DEV gives 59.7% precision at 30.6% answer rate (sensitivity table printed by
+`scripts/tune_gate.py`; not used for selection).

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from werkflow.data.techqa import load_corpus
+from werkflow.gate import Gate
 from werkflow.llm import OllamaLLM
 from werkflow.rag import RagPipeline
 from werkflow.retrieval.bm25 import BM25Retriever
@@ -22,6 +23,10 @@ RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "techqa"
 
 def show(rag: RagPipeline, question: str) -> None:
     out = rag.answer(question)
+    if out.gated:
+        print(f"\nAnswer: I could not find this in the documentation.")
+        print(f"(search confidence {out.gate_probability:.2f} was too low, so the LLM was not asked)\n")
+        return
     print("\nSources searched:")
     for p in out.passages:
         title = p.text.split("\n", 1)[0][:90]
@@ -39,7 +44,10 @@ def main() -> None:
     print("Loading search index and models ...")
     docs = load_corpus(RAW)
     vector = VectorRetriever("bge-small-en")
-    rag = RagPipeline(HybridRetriever([BM25Retriever(docs), vector]), vector, OllamaLLM())
+    bm25 = BM25Retriever(docs)
+    rag = RagPipeline(
+        HybridRetriever([bm25, vector]), vector, OllamaLLM(), gate=Gate.load(), gate_retrievers=(bm25, vector)
+    )
     if len(sys.argv) > 1:
         show(rag, " ".join(sys.argv[1:]))
         return

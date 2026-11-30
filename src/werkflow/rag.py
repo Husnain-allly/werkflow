@@ -100,6 +100,8 @@ class RagAnswer:
     cited_doc_ids: list[str]
     passages: list[Passage]
     evidence: str = ""
+    gated: bool = False  # True = abstained before the LLM because retrieval looked weak
+    gate_probability: float | None = None
     prompt_tokens: int = 0
     output_tokens: int = 0
     llm_seconds: float = 0.0
@@ -134,7 +136,14 @@ class RagPipeline:
         lead_chunks: int = 2,
         hit_chunks: int = 1,
         prompt: str = "v3",
+        gate=None,
+        gate_retrievers: tuple | None = None,
     ):
+        """gate: optional werkflow.gate.Gate; gate_retrievers: (bm25, vector) it reads signals from."""
+        if gate is not None and gate_retrievers is None:
+            raise ValueError("a gate needs gate_retrievers=(bm25, vector)")
+        self.gate = gate
+        self.gate_retrievers = gate_retrievers
         self.system_prompt, self.schema = PROMPTS[prompt]
         self.retriever = retriever  # document-level (hybrid)
         self.vector = vector  # used to find the best-matching chunk inside each doc
@@ -161,6 +170,13 @@ class RagPipeline:
         return [Passage(i, doc_id, text) for i, (doc_id, _, text) in enumerate(rows, start=1)]
 
     def answer(self, question: str) -> RagAnswer:
+        gate_p = None
+        if self.gate is not None:
+            from werkflow.gate import retrieval_features
+
+            gate_p = self.gate.probability(retrieval_features(question, *self.gate_retrievers))
+            if gate_p < self.gate.threshold:
+                return RagAnswer(False, "", [], [], gated=True, gate_probability=gate_p)
         passages = self.select_passages(question)
         if not passages:
             return RagAnswer(False, "", [], [])
@@ -186,4 +202,5 @@ class RagPipeline:
             output_tokens=res.output_tokens,
             llm_seconds=res.seconds,
             invalid_citations=invalid,
+            gate_probability=gate_p,
         )

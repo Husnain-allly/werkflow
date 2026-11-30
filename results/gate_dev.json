@@ -1,0 +1,20 @@
+{
+  "threshold": 0.4099999999999999,
+  "dev_llm_only": {
+    "answers_given": 161,
+    "answers_citing_gold": 69,
+    "precision": 0.429,
+    "answer_rate_answerable": 0.625,
+    "abstain_rate_unanswerable": 0.593,
+    "decision_accuracy": 0.61
+  },
+  "dev_gate_plus_llm": {
+    "answers_given": 92,
+    "answers_citing_gold": 49,
+    "precision": 0.533,
+    "answer_rate_answerable": 0.425,
+    "abstain_rate_unanswerable": 0.84,
+    "decision_accuracy": 0.626
+  },
+  "llm_calls_skipped": 168
+}
