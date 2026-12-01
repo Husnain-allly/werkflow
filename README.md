@@ -104,6 +104,11 @@ instantly. Same DEV questions, same LLM outputs ([decision 012](docs/decisions.m
 
 Fewer wrong answers and half the LLM cost, at the price of answering fewer questions.
 
+**Tested and rejected: exact-match check for error codes and versions** ([decision 016](docs/decisions.md)).
+Requiring the question's exact code or version in a top document lost more correct answers
+than it saved, because the correct technote contains the user's exact version only 41% of
+the time (users quote their installed version; fixes name another one).
+
 ## Benchmark
 
 [NVIDIA TechQA-RAG-Eval](https://huggingface.co/datasets/nvidia/TechQA-RAG-Eval) (Apache-2.0):

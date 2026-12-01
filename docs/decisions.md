@@ -151,3 +151,32 @@ exact tool set.
 With Cache Components on, `usePathname`/`useParams` in a client component block
 prerendering unless wrapped in `<Suspense>`. The nav and the ticket view stream in inside
 Suspense (static nav fallback), so every route is still (partially) prerendered.
+
+## 016: Exact-match check for codes/versions: tested, rejected
+Suggestion (LinkedIn comment): questions naming an error code or version should abstain
+unless that exact string appears in a top-3 document. `src/werkflow/identifiers.py`
+extracts message codes (SQL0805N, AMQ9208E), APAR IDs (IT18432), numeric error codes
+("error 1152") and versions (4.1.1.2, with boundaries so 4.1.1.1 != 4.1.1.10).
+`scripts/tune_exact_match.py` picks a variant on TRAIN, then measures on DEV with the saved
+LLM outputs (the check runs before the LLM, so this is exact).
+
+TRAIN, 284 questions that pass the confidence gate:
+
+| Variant | Blocked | Bad context blocked | Good context lost |
+|---|---|---|---|
+| codes | 2 | 1 | 1 |
+| versions | 26 | 8 | 18 |
+| any | 23 | 9 | 14 |
+| both | 27 | 9 | 18 |
+
+No variant has a positive net, so TRAIN selects "none". DEV agrees: "versions" drops
+precision 0.533 -> 0.518 and loses 6 correct answers to prevent 3 wrong ones.
+
+Why, measured on answerable questions:
+- The gold technote contains the question's exact version only 41% of the time. Users write
+  the version they run (5.2.0.3); the fix technote names another version or a range.
+- It contains the exact code only 57% of the time, yet a top-3 document contains the code
+  82% of the time: keyword search (which keeps codes intact) already pulls code matches up,
+  so when retrieval is wrong the check usually still passes.
+Takeaway: exact-string presence is the wrong signal for versions. A version-*aware* check
+(parse "fixed in 4.1.1.3", "applies to 4.1.x") is the better follow-up.
