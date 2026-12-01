@@ -48,5 +48,5 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
+      - run: npx next typegen && npx tsc --noEmit   # route types (LayoutProps, PageProps) are generated
       - run: npm run build

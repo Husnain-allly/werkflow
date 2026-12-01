@@ -22,6 +22,14 @@ design: no tool can create or approve a customer reply.
 
 Safety by design: if retrieval or the model abstains, the draft is a fixed escalation template, so the LLM never improvises a fix. Nothing is sent without approval.
 
+Everything in Docker (the LLM stays in Ollama on the host, since Docker on a Mac has no GPU):
+
+```bash
+docker compose --profile app up --build                # Postgres + API on :8000
+```
+
+Or run the pieces directly:
+
 ```bash
 docker compose up -d                                   # Postgres + pgvector
 uvicorn werkflow.api.app:app --port 8000               # API, docs at /docs

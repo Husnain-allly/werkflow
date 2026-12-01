@@ -16,5 +16,25 @@ services:
       interval: 5s
       retries: 10
 
+  # Full stack: docker compose --profile app up --build
+  # The LLM runs in Ollama on the host (Docker on a Mac has no GPU access).
+  api:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://werkflow:werkflow@db:5432/werkflow
+      OLLAMA_URL: http://host.docker.internal:11434
+      WERKFLOW_CORS: http://localhost:3000
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./results:/app/results:ro
+      - hf-cache:/app/.hf-cache
+    ports:
+      - "8000:8000"
+
 volumes:
   pgdata:
+  hf-cache:
