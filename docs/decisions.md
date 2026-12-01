@@ -180,3 +180,18 @@ Why, measured on answerable questions:
   so when retrieval is wrong the check usually still passes.
 Takeaway: exact-string presence is the wrong signal for versions. A version-*aware* check
 (parse "fixed in 4.1.1.3", "applies to 4.1.x") is the better follow-up.
+
+## 017: How sure are the gate numbers? Paired bootstrap on DEV
+Question raised in review: with a small held-out split, how is the threshold set, and how
+much of the gain is noise? The threshold is set on TRAIN only (600 questions, max balanced
+accuracy); DEV (310) is only reported. Paired bootstrap over DEV questions, 10,000
+resamples, both systems scored on the same resample:
+
+| DEV, 95% CI | LLM only | Gate + LLM | Difference |
+|---|---|---|---|
+| Answers citing gold doc | 0.429 [0.353, 0.506] | 0.533 [0.430, 0.634] | +0.104 [+0.038, +0.173] |
+| Abstains on unanswerable | 0.593 [0.515, 0.671] | 0.840 [0.778, 0.896] | +0.247 [+0.181, +0.318] |
+
+Single numbers are wide (+/- ~10 points), so they should be read as ranges. The paired
+difference is not: it is positive in 99.9% of resamples. Precision is computed over
+answers given, so the gated system's interval is wider (92 answers vs 161).

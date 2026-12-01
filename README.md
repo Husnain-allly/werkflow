@@ -102,7 +102,9 @@ instantly. Same DEV questions, same LLM outputs ([decision 012](docs/decisions.m
 | Answers on answerable questions | 62.5% | 42.5% |
 | LLM calls skipped | 0 | **54%** |
 
-Fewer wrong answers and half the LLM cost, at the price of answering fewer questions.
+Fewer wrong answers and half the LLM cost, at the price of answering fewer questions. The gain is not noise: a paired
+bootstrap gives +10.4 points precision [95% CI +3.8, +17.3] and +24.7 points abstention
+[+18.1, +31.8] ([decision 017](docs/decisions.md)).
 
 **Tested and rejected: exact-match check for error codes and versions** ([decision 016](docs/decisions.md)).
 Requiring the question's exact code or version in a top document lost more correct answers
