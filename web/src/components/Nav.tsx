@@ -11,7 +11,12 @@ const LINKS = [
 
 export function Nav() {
   const path = usePathname();
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  return <NavBar path={path} />;
+}
+
+/** Static nav (no active state): the prerendered fallback while the URL streams in. */
+export function NavBar({ path }: { path: string | null }) {
+  const active = (href: string) => path !== null && (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <header className="border-b border-border bg-surface">
       <nav className="mx-auto flex max-w-6xl items-center gap-8 px-5 py-3" aria-label="Main">

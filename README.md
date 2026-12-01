@@ -1,5 +1,7 @@
 # WerkFlow: Technical Knowledge Copilot
 
+[![CI](https://github.com/Husnain-allly/werkflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Husnain-allly/werkflow/actions/workflows/ci.yml)
+
 An evaluated, citation-grounded RAG system for technical support: find the right
 documentation, answer with exact sources, say "I don't know" when the evidence is
 missing, and draft replies that a human approves.
@@ -13,6 +15,10 @@ missing, and draft replies that a human approves.
 - **Ask:** cited answers from 28,481 technotes; click a source to read the original. Weak evidence means "not found", not a guess.
 - **Support inbox:** real customer questions (TechQA DEV). WerkFlow drafts a reply from the documentation; a person edits and approves or rejects it. Every decision lands in an audit log, and decisions are final.
 - **Evaluation:** the benchmark results below, live from `results/`.
+
+**MCP server** (`python -m werkflow.mcp_server`): Claude Desktop or any MCP client can
+search the knowledge base, read technotes and get cited answers. It is read-only by
+design: no tool can create or approve a customer reply.
 
 Safety by design: if retrieval or the model abstains, the draft is a fixed escalation template, so the LLM never improvises a fix. Nothing is sent without approval.
 
@@ -125,6 +131,7 @@ src/werkflow/
   drafting.py  customer reply drafts (escalation template when abstaining)
   store.py     drafts + audit log, pending -> approved/rejected state machine
   api/         FastAPI app
+  mcp_server.py  read-only MCP server (search, read, answer)
 web/           Next.js frontend
   eval/        metrics
 scripts/       runnable experiments

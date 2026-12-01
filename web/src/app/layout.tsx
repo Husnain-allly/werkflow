@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Nav } from "@/components/Nav";
+import { Suspense } from "react";
+import { Nav, NavBar } from "@/components/Nav";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,7 +16,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Nav />
+        <Suspense fallback={<NavBar path={null} />}>
+          <Nav />
+        </Suspense>
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
         <footer className="border-t border-border py-4 text-center text-xs text-muted">
           Demo on the public TechQA benchmark (IBM technotes, Apache-2.0). AI drafts are never sent without human

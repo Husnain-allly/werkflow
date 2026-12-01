@@ -139,3 +139,15 @@ the gain is one question (0.675 -> 0.681). The confidence gate (012) is calibrat
 base-model scores, and re-validating the full pipeline costs a 2-hour LLM run. So the app
 keeps the base model by default; `WERKFLOW_EMBEDDING=bge-small-techqa` switches it.
 Next: retrain the gate on fine-tuned features and re-run the end-to-end evaluation.
+
+## 014: MCP server is read-only
+Agents get `search_documentation`, `read_document` and `answer_question`, all annotated
+`readOnlyHint`. There is deliberately no tool to create, approve or send a reply: the
+approval step must stay with a person in the web app, and an MCP client should not be able
+to bypass it. Tested over real stdio (subprocess) and with unit tests that assert the
+exact tool set.
+
+## 015: Next.js 16 Cache Components: URL hooks inside Suspense
+With Cache Components on, `usePathname`/`useParams` in a client component block
+prerendering unless wrapped in `<Suspense>`. The nav and the ticket view stream in inside
+Suspense (static nav fallback), so every route is still (partially) prerendered.
