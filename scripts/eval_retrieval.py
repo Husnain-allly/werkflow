@@ -55,18 +55,22 @@ def main() -> None:
     p.add_argument("--reranker", default="minilm", help="cross-encoder (rerank only)")
     p.add_argument("--candidates", type=int, default=30, help="docs passed to the reranker")
     p.add_argument("--limit", type=int, default=0, help="only the first N questions (quick experiments)")
-    p.add_argument("--split", choices=["TRAIN", "DEV", "ALL"], default="DEV")
+    p.add_argument("--split", choices=["TRAIN", "DEV", "ALL", "TRAIN-VAL"], default="DEV",
+                   help="TRAIN-VAL = the 20%% of TRAIN held out from embedding fine-tuning")
     args = p.parse_args()
     name = args.retriever if args.retriever == "bm25" else f"{args.retriever}-{args.model}"
     if args.retriever == "rerank":
         name = f"hybrid-{args.model}+rerank-{args.reranker}-c{args.candidates}"
 
+    val_ids: set[str] = set()
+    if args.split == "TRAIN-VAL":
+        val_ids = set(json.loads((ROOT / "data" / "eval" / "train_split.json").read_text())["val"])
     docs = load_corpus(RAW)
     corpus_ids = {d.id for d in docs}
     questions = [
         q
         for q in load_questions(RAW)
-        if not q.is_impossible and (args.split == "ALL" or q.split == args.split)
+        if not q.is_impossible and (args.split == "ALL" or q.split == args.split or q.id in val_ids)
     ]
     if args.limit:
         questions = questions[: args.limit]

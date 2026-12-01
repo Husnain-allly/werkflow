@@ -1,0 +1,1383 @@
+{
+  "retriever": "hybrid-bge-small-techqa",
+  "split": "TRAIN-VAL",
+  "n_questions": 85,
+  "n_docs": 28481,
+  "summary": {
+    "recall@1": 0.4706,
+    "recall@5": 0.6941,
+    "recall@10": 0.7647,
+    "recall@20": 0.8235,
+    "mrr@10": 0.5582,
+    "latency_ms_p50": 29.9,
+    "latency_ms_p95": 54.95,
+    "index_seconds": 10.9
+  },
+  "env": {
+    "python": "3.14.8",
+    "machine": "arm64"
+  },
+  "timestamp": "2026-12-01T15:46:56+00:00",
+  "per_question": [
+    {
+      "id": "TRAIN_Q011",
+      "gold_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.1111111111111111,
+      "top5": [
+        "swg21985888",
+        "swg22011329",
+        "swg1PI53900",
+        "swg21968434",
+        "swg22005394"
+      ]
+    },
+    {
+      "id": "TRAIN_Q030",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21406783",
+        "swg21651069",
+        "swg1IC98670",
+        "swg1IZ92265",
+        "swg21498928"
+      ]
+    },
+    {
+      "id": "TRAIN_Q038",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg1JR48713",
+        "swg1JR43548",
+        "swg27045167",
+        "swg1JR49300",
+        "swg1JR42925"
+      ]
+    },
+    {
+      "id": "TRAIN_Q040",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg27011512",
+        "swg27042320",
+        "swg27042323",
+        "swg27011463",
+        "swg21969660"
+      ]
+    },
+    {
+      "id": "TRAIN_Q041",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22005055",
+        "swg21980621",
+        "swg22009842",
+        "swg21996836",
+        "swg22006960"
+      ]
+    },
+    {
+      "id": "TRAIN_Q047",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21998655",
+        "swg21903346",
+        "swg21700831",
+        "swg22002988",
+        "swg21694935"
+      ]
+    },
+    {
+      "id": "TRAIN_Q049",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg22014520",
+        "swg21996059",
+        "swg21997466",
+        "swg21970119",
+        "swg22013204"
+      ]
+    },
+    {
+      "id": "TRAIN_Q050",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21995591",
+        "swg21971363",
+        "swg21981750",
+        "swg21682711",
+        "swg21696081"
+      ]
+    },
+    {
+      "id": "TRAIN_Q059",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21377984",
+        "swg1IV48717",
+        "swg21457040",
+        "nas8N1010329",
+        "swg21685124"
+      ]
+    },
+    {
+      "id": "TRAIN_Q060",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22009818",
+        "swg21684016",
+        "swg22001783",
+        "swg21671663",
+        "swg21660372"
+      ]
+    },
+    {
+      "id": "TRAIN_Q062",
+      "gold_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.25,
+      "top5": [
+        "swg21640739",
+        "swg21960023",
+        "swg21504004",
+        "swg21657458",
+        "swg1IZ66593"
+      ]
+    },
+    {
+      "id": "TRAIN_Q063",
+      "gold_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.1111111111111111,
+      "top5": [
+        "swg24039387",
+        "swg24040633",
+        "swg24037905",
+        "swg24041725",
+        "swg24044043"
+      ]
+    },
+    {
+      "id": "TRAIN_Q064",
+      "gold_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.25,
+      "top5": [
+        "swg1PI41712",
+        "swg1PI57980",
+        "swg27049903",
+        "swg27045339",
+        "swg1PI40224"
+      ]
+    },
+    {
+      "id": "TRAIN_Q066",
+      "gold_rank": 12,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 1.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21427756",
+        "swg21975634",
+        "swg21469938",
+        "swg1IZ25861",
+        "swg21663102"
+      ]
+    },
+    {
+      "id": "TRAIN_Q070",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21982451",
+        "swg21102586",
+        "swg21100436",
+        "swg21403871",
+        "swg21699896"
+      ]
+    },
+    {
+      "id": "TRAIN_Q071",
+      "gold_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.2,
+      "top5": [
+        "swg22011128",
+        "swg22011230",
+        "swg1IV90104",
+        "swg21505691",
+        "swg21962862"
+      ]
+    },
+    {
+      "id": "TRAIN_Q083",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21673205",
+        "swg21882871",
+        "swg21597550",
+        "swg21655819",
+        "swg21447373"
+      ]
+    },
+    {
+      "id": "TRAIN_Q085",
+      "gold_rank": 17,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 1.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg27024042",
+        "swg21457649",
+        "swg21266500",
+        "swg24003719",
+        "swg21251167"
+      ]
+    },
+    {
+      "id": "TRAIN_Q092",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg1JR43767",
+        "swg1RS02505",
+        "swg1JR33928",
+        "swg1JR29789",
+        "swg1PK65098"
+      ]
+    },
+    {
+      "id": "TRAIN_Q111",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21983129",
+        "swg21322155",
+        "swg22001505",
+        "swg21701602",
+        "swg22001502"
+      ]
+    },
+    {
+      "id": "TRAIN_Q120",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21512291",
+        "swg1IC99305",
+        "swg21289869",
+        "swg21585939",
+        "swg21697043"
+      ]
+    },
+    {
+      "id": "TRAIN_Q126",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22003510",
+        "swg22004378",
+        "swg22001468",
+        "swg22005415",
+        "swg21999672"
+      ]
+    },
+    {
+      "id": "TRAIN_Q136",
+      "gold_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.14285714285714285,
+      "top5": [
+        "swg22000832",
+        "swg21692150",
+        "swg21988664",
+        "swg21616976",
+        "swg1IV00459"
+      ]
+    },
+    {
+      "id": "TRAIN_Q154",
+      "gold_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.3333333333333333,
+      "top5": [
+        "swg27049540",
+        "swg21689885",
+        "swg21507587",
+        "swg21688476",
+        "swg21979609"
+      ]
+    },
+    {
+      "id": "TRAIN_Q155",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21987296",
+        "swg21130205",
+        "swg1PK64418",
+        "swg21154595",
+        "swg1PJ33525"
+      ]
+    },
+    {
+      "id": "TRAIN_Q168",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21985017",
+        "swg22005382",
+        "swg21986827",
+        "swg22008470",
+        "swg21682681"
+      ]
+    },
+    {
+      "id": "TRAIN_Q184",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21701478",
+        "swg21620606",
+        "swg21620581",
+        "swg21614491",
+        "swg21962645"
+      ]
+    },
+    {
+      "id": "TRAIN_Q203",
+      "gold_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.3333333333333333,
+      "top5": [
+        "swg1IT19589",
+        "swg21454483",
+        "swg21269136",
+        "swg21651652",
+        "swg27041346"
+      ]
+    },
+    {
+      "id": "TRAIN_Q205",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg22011041",
+        "swg22004607",
+        "swg21977151",
+        "swg1IV98729",
+        "swg22008507"
+      ]
+    },
+    {
+      "id": "TRAIN_Q210",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22007765",
+        "swg21673316",
+        "swg21339492",
+        "swg21684687",
+        "swg21097896"
+      ]
+    },
+    {
+      "id": "TRAIN_Q219",
+      "gold_rank": 11,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 1.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21686939",
+        "swg21995530",
+        "swg22010930",
+        "swg21503319",
+        "swg21973994"
+      ]
+    },
+    {
+      "id": "TRAIN_Q226",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21690163",
+        "swg21499504",
+        "swg21701114",
+        "swg21712036",
+        "swg21702140"
+      ]
+    },
+    {
+      "id": "TRAIN_Q228",
+      "gold_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.2,
+      "top5": [
+        "swg21993613",
+        "swg21407883",
+        "swg21442682",
+        "swg21961090",
+        "swg21438047"
+      ]
+    },
+    {
+      "id": "TRAIN_Q236",
+      "gold_rank": 8,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.125,
+      "top5": [
+        "swg21475390",
+        "swg21999184",
+        "swg21478415",
+        "swg21476243",
+        "swg21979609"
+      ]
+    },
+    {
+      "id": "TRAIN_Q252",
+      "gold_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.3333333333333333,
+      "top5": [
+        "swg21668133",
+        "swg21469115",
+        "swg21598779",
+        "swg21650384",
+        "swg21584448"
+      ]
+    },
+    {
+      "id": "TRAIN_Q254",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21611073",
+        "swg1PM52492",
+        "swg1IZ94322",
+        "swg1JR51340",
+        "swg1PI04872"
+      ]
+    },
+    {
+      "id": "TRAIN_Q276",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21567091",
+        "swg1PK50091",
+        "swg21443286",
+        "swg1IC68968",
+        "swg1PK63254"
+      ]
+    },
+    {
+      "id": "TRAIN_Q291",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg22005035",
+        "swg22011696",
+        "swg22013693",
+        "swg22003256",
+        "swg22011754"
+      ]
+    },
+    {
+      "id": "TRAIN_Q294",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg1IV86033",
+        "swg21651952",
+        "swg21420750",
+        "swg1PI86009",
+        "swg21626719"
+      ]
+    },
+    {
+      "id": "TRAIN_Q296",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21690163",
+        "swg21981591",
+        "swg21686128",
+        "swg21610060",
+        "swg21609428"
+      ]
+    },
+    {
+      "id": "TRAIN_Q306",
+      "gold_rank": 6,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.16666666666666666,
+      "top5": [
+        "swg21985888",
+        "swg22011329",
+        "swg21968434",
+        "swg21643278",
+        "swg21979609"
+      ]
+    },
+    {
+      "id": "TRAIN_Q307",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21967589",
+        "swg21675140",
+        "swg21586312",
+        "swg21621787",
+        "swg21675252"
+      ]
+    },
+    {
+      "id": "TRAIN_Q312",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21962370",
+        "swg21903249",
+        "swg21962837",
+        "swg21997055",
+        "swg21983644"
+      ]
+    },
+    {
+      "id": "TRAIN_Q321",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22008382",
+        "swg22006126",
+        "swg22007283",
+        "swg22009532",
+        "swg22009084"
+      ]
+    },
+    {
+      "id": "TRAIN_Q331",
+      "gold_rank": 17,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 1.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21976219",
+        "swg21968944",
+        "swg22011326",
+        "swg21991215",
+        "swg21480343"
+      ]
+    },
+    {
+      "id": "TRAIN_Q348",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21983739",
+        "swg21984534",
+        "swg21979616",
+        "swg21498783",
+        "swg21111392"
+      ]
+    },
+    {
+      "id": "TRAIN_Q350",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg27044407",
+        "swg1IT06111",
+        "swg27043297",
+        "swg1HD72071",
+        "swg1HC86794"
+      ]
+    },
+    {
+      "id": "TRAIN_Q351",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21973714",
+        "swg21690658",
+        "swg21883735",
+        "swg21679259",
+        "swg21580847"
+      ]
+    },
+    {
+      "id": "TRAIN_Q355",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21567862",
+        "isg3S1000126",
+        "isg3S1000613",
+        "swg21396466",
+        "swg21254403"
+      ]
+    },
+    {
+      "id": "TRAIN_Q358",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21681464",
+        "swg21587102",
+        "swg21648259",
+        "swg1PM95142",
+        "swg1PM80370"
+      ]
+    },
+    {
+      "id": "TRAIN_Q374",
+      "gold_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.3333333333333333,
+      "top5": [
+        "swg21700742",
+        "swg21642601",
+        "swg21621937",
+        "swg21644835",
+        "swg21324154"
+      ]
+    },
+    {
+      "id": "TRAIN_Q378",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21974598",
+        "swg21974466",
+        "swg21974969",
+        "swg21974621",
+        "swg21974875"
+      ]
+    },
+    {
+      "id": "TRAIN_Q393",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21674924",
+        "swg27051104",
+        "swg22003524",
+        "swg21678760",
+        "swg21962934"
+      ]
+    },
+    {
+      "id": "TRAIN_Q395",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg1PM61969",
+        "swg21504536",
+        "swg21444226",
+        "swg21104930",
+        "swg21439051"
+      ]
+    },
+    {
+      "id": "TRAIN_Q406",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg22008382",
+        "swg22006126",
+        "swg22000443",
+        "swg21994236",
+        "swg21995478"
+      ]
+    },
+    {
+      "id": "TRAIN_Q428",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21902141",
+        "swg21611626",
+        "swg21350628",
+        "swg1PI31293",
+        "swg1IT23603"
+      ]
+    },
+    {
+      "id": "TRAIN_Q429",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21686541",
+        "swg21462154",
+        "swg21611699",
+        "swg21688020",
+        "swg1PK53931"
+      ]
+    },
+    {
+      "id": "TRAIN_Q431",
+      "gold_rank": 11,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 1.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg1IV32710",
+        "swg21462187",
+        "swg21417451",
+        "swg21414520",
+        "swg21998870"
+      ]
+    },
+    {
+      "id": "TRAIN_Q437",
+      "gold_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.1111111111111111,
+      "top5": [
+        "swg21253668",
+        "swg21199368",
+        "swg21255356",
+        "swg21199423",
+        "swg21199888"
+      ]
+    },
+    {
+      "id": "TRAIN_Q442",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21959412",
+        "swg21959304",
+        "swg21700676",
+        "swg21964797",
+        "swg21970106"
+      ]
+    },
+    {
+      "id": "TRAIN_Q444",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21623152",
+        "swg21483046",
+        "swg21486939",
+        "swg21480534",
+        "swg21476483"
+      ]
+    },
+    {
+      "id": "TRAIN_Q446",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21685435",
+        "swg21685970",
+        "swg21686098",
+        "nas8N1020272",
+        "swg21686131"
+      ]
+    },
+    {
+      "id": "TRAIN_Q452",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21680391",
+        "swg21978124",
+        "swg1HE12262",
+        "swg1HE12453",
+        "swg21980418"
+      ]
+    },
+    {
+      "id": "TRAIN_Q456",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg21297639",
+        "swg21626683",
+        "swg1IJ00081",
+        "swg1IZ66275",
+        "swg1IV58889"
+      ]
+    },
+    {
+      "id": "TRAIN_Q467",
+      "gold_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.25,
+      "top5": [
+        "swg21500831",
+        "swg21497946",
+        "swg21495734",
+        "swg21442694",
+        "isg3T1011826"
+      ]
+    },
+    {
+      "id": "TRAIN_Q469",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg22010112",
+        "swg22006813",
+        "swg21990711",
+        "swg21985095",
+        "swg21968674"
+      ]
+    },
+    {
+      "id": "TRAIN_Q500",
+      "gold_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.25,
+      "top5": [
+        "swg27024104",
+        "swg27023851",
+        "swg27023055",
+        "swg21631488",
+        "swg21454443"
+      ]
+    },
+    {
+      "id": "TRAIN_Q517",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22009818",
+        "swg21684016",
+        "swg22001783",
+        "swg21671663",
+        "swg21660372"
+      ]
+    },
+    {
+      "id": "TRAIN_Q519",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21697944",
+        "swg21694935",
+        "swg21697120",
+        "swg21883360",
+        "swg21679064"
+      ]
+    },
+    {
+      "id": "TRAIN_Q521",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21511831",
+        "swg1PM50525",
+        "swg21324649",
+        "swg1PI19699",
+        "swg21469875"
+      ]
+    },
+    {
+      "id": "TRAIN_Q524",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21647026",
+        "swg1PM76995",
+        "swg1PI89493",
+        "swg1PI93273",
+        "swg1PM72079"
+      ]
+    },
+    {
+      "id": "TRAIN_Q537",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21967958",
+        "swg21984825",
+        "swg24044676",
+        "swg1IV38616",
+        "swg21358512"
+      ]
+    },
+    {
+      "id": "TRAIN_Q544",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg21617827",
+        "swg21688718",
+        "swg21610983",
+        "swg21377702",
+        "swg1IV24771"
+      ]
+    },
+    {
+      "id": "TRAIN_Q547",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21968518",
+        "swg21409926",
+        "swg1IV76271",
+        "swg1IV77933",
+        "swg21664749"
+      ]
+    },
+    {
+      "id": "TRAIN_Q548",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg21982790",
+        "swg21982857",
+        "swg21984330",
+        "swg21979665",
+        "swg21989012"
+      ]
+    },
+    {
+      "id": "TRAIN_Q552",
+      "gold_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.25,
+      "top5": [
+        "swg21666654",
+        "swg21283831",
+        "swg1IY78773",
+        "swg21395327",
+        "swg21201170"
+      ]
+    },
+    {
+      "id": "TRAIN_Q553",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg21962370",
+        "swg21903249",
+        "swg21983644",
+        "swg21962837",
+        "swg21997055"
+      ]
+    },
+    {
+      "id": "TRAIN_Q555",
+      "gold_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.2,
+      "top5": [
+        "swg21651225",
+        "swg1PI38418",
+        "swg21607077",
+        "swg21501894",
+        "swg21507587"
+      ]
+    },
+    {
+      "id": "TRAIN_Q564",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21577138",
+        "swg1PI56514",
+        "swg1IT22397",
+        "swg1PI63883",
+        "swg21626496"
+      ]
+    },
+    {
+      "id": "TRAIN_Q565",
+      "gold_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 0.5,
+      "top5": [
+        "swg1RS01770",
+        "swg21312967",
+        "swg21651648",
+        "swg27006794",
+        "swg1RS01918"
+      ]
+    },
+    {
+      "id": "TRAIN_Q567",
+      "gold_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "rr@10": 0.0,
+      "top5": [
+        "swg21381736",
+        "swg1HE02080",
+        "swg1HD44073",
+        "swg21452250",
+        "swg1LO42304"
+      ]
+    },
+    {
+      "id": "TRAIN_Q570",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg22002442",
+        "swg21648676",
+        "swg21700359",
+        "swg24038376",
+        "swg21645510"
+      ]
+    },
+    {
+      "id": "TRAIN_Q578",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21612222",
+        "swg1IC96121",
+        "swg1IT04877",
+        "swg21999114",
+        "swg21694068"
+      ]
+    },
+    {
+      "id": "TRAIN_Q585",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21500300",
+        "swg21579906",
+        "swg21605813",
+        "swg1IO20958",
+        "swg21671254"
+      ]
+    },
+    {
+      "id": "TRAIN_Q595",
+      "gold_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "rr@10": 1.0,
+      "top5": [
+        "swg21260155",
+        "swg21576361",
+        "swg21636093",
+        "swg21903494",
+        "swg21962011"
+      ]
+    }
+  ]
+}

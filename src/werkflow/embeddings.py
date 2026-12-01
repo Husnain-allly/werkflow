@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from dataclasses import dataclass
 
 import numpy as np
@@ -19,6 +20,12 @@ class ModelSpec:
 MODELS = {
     "bge-small-en": ModelSpec(
         "BAAI/bge-small-en-v1.5",
+        384,
+        query_prefix="Represent this sentence for searching relevant passages: ",
+    ),
+    # Fine-tuned on TechQA TRAIN by scripts/finetune_embeddings.py (local path, not on the Hub).
+    "bge-small-techqa": ModelSpec(
+        str(Path(__file__).resolve().parents[2] / "models" / "bge-small-techqa"),
         384,
         query_prefix="Represent this sentence for searching relevant passages: ",
     ),

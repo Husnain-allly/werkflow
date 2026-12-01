@@ -4,7 +4,23 @@ An evaluated, citation-grounded RAG system for technical support: find the right
 documentation, answer with exact sources, say "I don't know" when the evidence is
 missing, and draft replies that a human approves.
 
-> Status: **v1: retrieval + cited answers + abstention, fully evaluated.** Next: draft replies with human approval, simple UI.
+> Status: **v2: evaluated RAG + confidence gate + fine-tuned embeddings + web app with human-approved replies.**
+
+## The app
+
+![Support inbox: AI draft with sources, awaiting human approval](docs/img/inbox-draft.png)
+
+- **Ask:** cited answers from 28,481 technotes; click a source to read the original. Weak evidence means "not found", not a guess.
+- **Support inbox:** real customer questions (TechQA DEV). WerkFlow drafts a reply from the documentation; a person edits and approves or rejects it. Every decision lands in an audit log, and decisions are final.
+- **Evaluation:** the benchmark results below, live from `results/`.
+
+Safety by design: if retrieval or the model abstains, the draft is a fixed escalation template, so the LLM never improvises a fix. Nothing is sent without approval.
+
+```bash
+docker compose up -d                                   # Postgres + pgvector
+uvicorn werkflow.api.app:app --port 8000               # API, docs at /docs
+cd web && npm install && npm run dev                   # UI at http://localhost:3000
+```
 
 ## Retrieval results (TechQA-RAG-Eval, DEV split, 160 answerable questions, 28,481 docs)
 
@@ -14,10 +30,16 @@ missing, and draft replies that a human approves.
 | Vector: bge-small-en-v1.5 (local), pgvector HNSW | 0.456 | 0.663 | 0.756 | 0.551 | 83 ms |
 | **Hybrid: BM25 + vector (RRF)** (current default) | **0.488** | **0.713** | **0.788** | **0.592** | 45 ms |
 | Hybrid + MiniLM cross-encoder reranker (rejected) | 0.419 | 0.688 | 0.750 | 0.533 | 4.2 s |
+| Vector: bge-small **fine-tuned on TRAIN** | 0.488 | 0.706 | 0.775 | 0.580 | 48 ms |
+| Hybrid with fine-tuned embeddings | **0.531** | 0.713 | **0.800** | **0.616** | 47 ms |
 
 **Why hybrid wins:** in the top 5, BM25 and vector search each find 15 questions the other
 misses (91 found by both, 39 by neither). Fusing them recovers most of both, but the
 "either" ceiling is 0.756, so better fusion or a reranker is the next lever.
+
+**Fine-tuning the embedding model** on 365 TRAIN questions (4 minutes on an M1) lifts
+vector search from 0.663 to 0.706 Recall@5 and puts the right document first more often in
+hybrid search ([decision 013](docs/decisions.md)).
 
 **Negative result: off-the-shelf rerankers made it worse.** Two cross-encoders
 (MiniLM-L6 and bge-reranker-base, both trained on MS MARCO web search) were selected on
@@ -100,6 +122,10 @@ src/werkflow/
   rag.py       passage selection, prompts, grounded answer or abstain
   gate.py      retrieval-confidence gate (abstain before the LLM)
   llm.py       local LLM client (Ollama)
+  drafting.py  customer reply drafts (escalation template when abstaining)
+  store.py     drafts + audit log, pending -> approved/rejected state machine
+  api/         FastAPI app
+web/           Next.js frontend
   eval/        metrics
 scripts/       runnable experiments
 results/       saved experiment outputs (JSON, per-question detail)

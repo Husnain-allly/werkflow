@@ -115,3 +115,27 @@ half the LLM calls. For support, "not found, check the manual" is cheaper than a
 wrong answer, so the gate is on by default. The threshold is a product dial: raising it
 to 0.6 on DEV gives 59.7% precision at 30.6% answer rate (sensitivity table printed by
 `scripts/tune_gate.py`; not used for selection).
+
+## 013: Fine-tuned embeddings: better ranking, not yet the app default
+`scripts/finetune_embeddings.py`: bge-small-en-v1.5 fine-tuned on 365 TRAIN questions
+(question -> gold chunk best matching the reference answer, plus one hard negative from
+the top wrong hybrid document). CachedMultipleNegativesRankingLoss (GradCache, so a
+32-example batch fits a 16 GB M1), 2 epochs, lr 2e-5, 4 minutes. Eager attention is
+required: the fused MPS attention kernel has no dropout in training.
+
+Adoption rule set in advance: improve on TRAIN-VAL (the 120 TRAIN questions held out
+from fine-tuning, 85 answerable). It did (vector R@5 0.647 -> 0.671, hybrid 0.671 -> 0.694).
+
+| DEV (160) | R@1 | R@3 | R@5 | R@10 | MRR@10 |
+|---|---|---|---|---|---|
+| Vector, base | 0.456 | 0.613 | 0.663 | 0.756 | 0.551 |
+| **Vector, fine-tuned** | 0.488 | 0.637 | **0.706** | 0.775 | 0.580 |
+| Hybrid, base | 0.488 | 0.675 | 0.713 | 0.788 | 0.592 |
+| **Hybrid, fine-tuned** | **0.531** | 0.681 | 0.713 | **0.800** | **0.616** |
+
+Fine-tuning helps vector search clearly (+4.4 points R@5) and puts the gold document
+first more often in hybrid (+4.4 points R@1), but the LLM sees the top 3 documents, where
+the gain is one question (0.675 -> 0.681). The confidence gate (012) is calibrated on
+base-model scores, and re-validating the full pipeline costs a 2-hour LLM run. So the app
+keeps the base model by default; `WERKFLOW_EMBEDDING=bge-small-techqa` switches it.
+Next: retrain the gate on fine-tuned features and re-run the end-to-end evaluation.
