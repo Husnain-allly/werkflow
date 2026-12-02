@@ -8,6 +8,13 @@ missing, and draft replies that a human approves.
 
 > Status: **v2: evaluated RAG + confidence gate + fine-tuned embeddings + web app with human-approved replies.**
 
+**Live demo: [werkflow.amplify.app](https://werkflow.amplify.app)**: ask a technical question or review AI-drafted replies in the support inbox.
+
+The demo runs on AWS: the Next.js frontend on Amplify (deployed on every push to `main`),
+the FastAPI backend as a Lambda container with in-memory vector search, and answers from
+Qwen3.8 27B via Groq ([decision 018](docs/decisions.md), [decision 019](docs/decisions.md)).
+It is rate-limited, and drafts are kept in memory, so they reset now and then.
+
 ## The app
 
 ![Ask: pipeline trace, cited answer, retrieval confidence vs. the abstain threshold](docs/img/ask.png)

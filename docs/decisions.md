@@ -223,3 +223,10 @@ Hugging Face now requires a paid plan for Docker Spaces; Render/Koyeb free tiers
   ~$8/month; rejected for now.
 - Abuse limits: app-level rate limit (8/min per client, 400/day), Lambda account concurrency 10.
 - Frontend: Amplify Gen 3 (free Basic plan) from `web/`; `NEXT_PUBLIC_API_URL` set per environment.
+- Cold starts in practice: an EventBridge Scheduler job sends `GET /api/health` to the
+  function every 5 minutes (no retries; its role may only invoke this one function), so
+  visitors usually hit a warm instance. Free at this volume (~8,600 calls/month). Lambda
+  still recycles instances now and then, so an occasional cold start remains.
+- CORS allows only the Amplify domains and localhost. That stops other websites from using
+  the API from a browser; scripts are limited by the rate limit, not by CORS.
+- Git: pushes to `main` deploy production (werkflow.amplify.app); other branches deploy previews.
