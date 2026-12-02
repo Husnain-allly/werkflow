@@ -3,7 +3,33 @@
 import type { ReactNode } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-border bg-surface p-5 ${className}`}>{children}</section>;
+  return (
+    <section className={`rounded-2xl border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+export function CardTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+  return (
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{children}</h2>
+      {aside}
+    </div>
+  );
+}
+
+export function PageHeader({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="relative">
+      <div className="hero-grid pointer-events-none absolute -inset-x-5 -top-8 h-48" aria-hidden />
+      <div className="relative">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{eyebrow}</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        {children && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{children}</div>}
+      </div>
+    </div>
+  );
 }
 
 export function Button({
@@ -13,9 +39,9 @@ export function Button({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" }) {
   const styles = {
-    primary: "bg-accent text-white hover:opacity-90",
+    primary: "bg-accent text-white shadow-sm hover:brightness-110",
     secondary: "border border-border bg-surface hover:bg-background",
-    danger: "border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950",
+    danger: "border border-bad/40 text-bad hover:bg-bad-soft",
   }[variant];
   return (
     <button
@@ -27,30 +53,37 @@ export function Button({
   );
 }
 
-const STATUS_STYLES: Record<string, string> = {
-  new: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-  pending: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  approved: "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300",
-  rejected: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300",
-};
-const STATUS_LABEL: Record<string, string> = {
-  new: "New",
-  pending: "Awaiting review",
-  approved: "Approved",
-  rejected: "Rejected",
+const STATUS: Record<string, { label: string; cls: string; dot: string }> = {
+  new: { label: "New", cls: "bg-background text-muted border border-border", dot: "bg-muted" },
+  pending: { label: "Awaiting review", cls: "bg-warn-soft text-warn", dot: "bg-warn" },
+  approved: { label: "Approved", cls: "bg-good-soft text-good", dot: "bg-good" },
+  rejected: { label: "Rejected", cls: "bg-bad-soft text-bad", dot: "bg-bad" },
 };
 
 export function StatusBadge({ status }: { status: string }) {
+  const s = STATUS[status] ?? STATUS.new;
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLES[status] ?? STATUS_STYLES.new}`}>
-      {STATUS_LABEL[status] ?? status}
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${s.cls}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden />
+      {s.label}
     </span>
+  );
+}
+
+export function Stat({ value, label, hint, tone = "default" }: { value: string; label: string; hint?: string; tone?: "default" | "accent" | "good" }) {
+  const color = { default: "text-foreground", accent: "text-accent", good: "text-good" }[tone];
+  return (
+    <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+      <p className={`text-3xl font-semibold tabular-nums tracking-tight ${color}`}>{value}</p>
+      <p className="mt-1 text-sm font-medium">{label}</p>
+      {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
+    </div>
   );
 }
 
 export function ErrorBox({ message }: { message: string }) {
   return (
-    <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+    <div role="alert" className="rounded-xl border border-bad/30 bg-bad-soft px-4 py-3 text-sm text-bad">
       {message}
     </div>
   );

@@ -88,3 +88,10 @@ def test_not_found(client):
 def test_document_viewer(client):
     r = client.get("/api/documents/d1")
     assert r.status_code == 200 and "streamtool" in r.json()["text"]
+
+
+def test_ticket_stats(client):
+    assert client.get("/api/tickets/stats").json() == {"total": 2, "new": 2, "pending": 0, "approved": 0, "rejected": 0}
+    client.post("/api/tickets/DEV_1/draft")
+    stats = client.get("/api/tickets/stats").json()
+    assert stats["pending"] == 1 and stats["new"] == 1

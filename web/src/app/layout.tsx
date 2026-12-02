@@ -19,10 +19,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<NavBar path={null} />}>
           <Nav />
         </Suspense>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
-        <footer className="border-t border-border py-4 text-center text-xs text-muted">
-          Demo on the public TechQA benchmark (IBM technotes, Apache-2.0). AI drafts are never sent without human
-          approval.
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">{children}</main>
+        <footer className="border-t border-border">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-muted">
+            <span>Demo on the public TechQA benchmark (IBM technotes, Apache-2.0).</span>
+            <span>AI drafts are never sent without human approval.</span>
+          </div>
         </footer>
       </body>
     </html>

@@ -10,9 +10,11 @@ missing, and draft replies that a human approves.
 
 ## The app
 
+![Ask: pipeline trace, cited answer, retrieval confidence vs. the abstain threshold](docs/img/ask.png)
+
 ![Support inbox: AI draft with sources, awaiting human approval](docs/img/inbox-draft.png)
 
-- **Ask:** cited answers from 28,481 technotes; click a source to read the original. Weak evidence means "not found", not a guess.
+- **Ask:** cited answers from 28,481 technotes; click a source to read the original. A pipeline trace shows each step (retrieve, confidence gate, LLM), and a meter shows the retrieval confidence against the abstain threshold. Weak evidence means "not found", not a guess.
 - **Support inbox:** real customer questions (TechQA DEV). WerkFlow drafts a reply from the documentation; a person edits and approves or rejects it. Every decision lands in an audit log, and decisions are final.
 - **Evaluation:** the benchmark results below, live from `results/`.
 

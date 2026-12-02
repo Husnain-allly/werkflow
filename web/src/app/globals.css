@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f7f8;
+  --background: #f6f7f9;
   --surface: #ffffff;
-  --foreground: #191919;
-  --muted: #666666;
-  --border: #e4e4e7;
-  --accent: #1f6fc8;
-  --accent-soft: #e8f1fc;
+  --foreground: #14161a;
+  --muted: #5f6672;
+  --border: #e3e6eb;
+  --accent: #2563eb;
+  --accent-soft: #eaf1fe;
+  --good: #15803d;
+  --good-soft: #e9f7ee;
+  --warn: #b45309;
+  --warn-soft: #fdf4e3;
+  --bad: #b91c1c;
+  --bad-soft: #fdecec;
 }
 
 @theme inline {
@@ -18,19 +24,31 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #111113;
-    --surface: #1a1a1d;
-    --foreground: #ededed;
-    --muted: #a1a1aa;
-    --border: #2e2e33;
-    --accent: #4b97ee;
-    --accent-soft: #16263a;
+    --background: #0e1014;
+    --surface: #161a20;
+    --foreground: #eceef2;
+    --muted: #9aa3b2;
+    --border: #272c35;
+    --accent: #5b9bff;
+    --accent-soft: #15233b;
+    --good: #4ade80;
+    --good-soft: #10261a;
+    --warn: #fbbf24;
+    --warn-soft: #2a2010;
+    --bad: #f87171;
+    --bad-soft: #2c1414;
   }
 }
 
@@ -40,8 +58,19 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* Faint dot grid behind page headers. */
+.hero-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

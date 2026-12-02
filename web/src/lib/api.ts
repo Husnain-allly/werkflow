@@ -15,6 +15,7 @@ export type AskResponse = {
   answer: string;
   gated: boolean;
   confidence: number | null;
+  threshold: number | null;
   check: string;
   sources: Source[];
   llm_seconds: number;
@@ -25,6 +26,7 @@ export type DraftStatus = "pending" | "approved" | "rejected";
 export type TicketStatus = DraftStatus | "new";
 
 export type TicketSummary = { id: string; subject: string; status: TicketStatus };
+export type TicketStats = Record<TicketStatus | "total", number>;
 
 export type Draft = {
   id: number;
@@ -105,6 +107,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   ask: (question: string) => request<AskResponse>("/api/ask", { method: "POST", body: JSON.stringify({ question }) }),
   tickets: (limit = 50, offset = 0) => request<TicketSummary[]>(`/api/tickets?limit=${limit}&offset=${offset}`),
+  ticketStats: () => request<TicketStats>("/api/tickets/stats"),
   ticket: (id: string) => request<TicketDetail>(`/api/tickets/${encodeURIComponent(id)}`),
   createDraft: (id: string) => request<DraftCreated>(`/api/tickets/${encodeURIComponent(id)}/draft`, { method: "POST" }),
   approve: (draftId: number, reviewer: string, finalText?: string) =>

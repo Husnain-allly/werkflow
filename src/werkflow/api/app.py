@@ -37,6 +37,7 @@ class AskResponse(BaseModel):
     answer: str
     gated: bool
     confidence: float | None
+    threshold: float | None  # confidence gate threshold (abstain below it)
     check: str
     sources: list[Source]
     llm_seconds: float
@@ -113,7 +114,7 @@ def run_ask(svc: Services, question: str) -> tuple[AskResponse, object]:
     ]
     resp = AskResponse(
         answerable=out.answerable, answer=out.answer, gated=out.gated, confidence=out.gate_probability,
-        check=out.evidence, sources=sources, llm_seconds=round(out.llm_seconds, 2),
+        threshold=getattr(getattr(svc.rag, "gate", None), "threshold", None), check=out.evidence, sources=sources, llm_seconds=round(out.llm_seconds, 2),
         total_seconds=round(time.perf_counter() - t0, 2),
     )
     return resp, out
@@ -144,6 +145,14 @@ def create_app(services: Services | None = None) -> FastAPI:
     @app.post("/api/ask", response_model=AskResponse)
     def ask(req: AskRequest, s: Services = Depends(svc)):
         return run_ask(s, req.question)[0]
+
+    @app.get("/api/tickets/stats")
+    def ticket_stats(s: Services = Depends(svc)):
+        status = s.store.latest_status()
+        counts = {"total": len(s.tickets), "new": 0, "pending": 0, "approved": 0, "rejected": 0}
+        for tid in s.tickets:
+            counts[status.get(tid, "new")] += 1
+        return counts
 
     @app.get("/api/tickets", response_model=list[TicketSummary])
     def tickets(limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0), s: Services = Depends(svc)):

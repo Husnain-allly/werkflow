@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { SourceList } from "@/components/Sources";
-import { Button, Card, ErrorBox, Spinner, StatusBadge } from "@/components/ui";
+import { Button, Card, CardTitle, ErrorBox, Spinner, StatusBadge } from "@/components/ui";
 import { api, type AskResponse, type AuditEvent, type Draft, type TicketDetail } from "@/lib/api";
 
 export function TicketView() {
@@ -42,14 +42,15 @@ export function TicketView() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="font-mono text-xs text-muted">{ticket.id}</p>
-          <h1 className="text-xl font-semibold tracking-tight">{ticket.subject}</h1>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{ticket.subject}</h1>
         </div>
         <StatusBadge status={latest?.status ?? "new"} />
       </div>
+      <Steps status={latest?.status ?? "new"} generating={generating} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Customer message</h2>
+          <CardTitle>Customer message</CardTitle>
           <p className="max-h-[28rem] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed">{ticket.body}</p>
         </Card>
 
@@ -57,7 +58,7 @@ export function TicketView() {
           {error && <ErrorBox message={error} />}
           {(!latest || latest.status === "rejected") && (
             <Card>
-              <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Reply draft</h2>
+              <CardTitle>Reply draft</CardTitle>
               <p className="mb-4 text-sm text-muted">
                 {latest?.status === "rejected"
                   ? "The last draft was rejected. You can generate a new one."
@@ -73,7 +74,7 @@ export function TicketView() {
           {latest && <DraftCard key={latest.id} draft={latest} onDecided={load} />}
           {answer && answer.sources.length > 0 && (
             <Card>
-              <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">Evidence used</h2>
+              <CardTitle>Evidence used</CardTitle>
               <SourceList sources={answer.sources} />
             </Card>
           )}
@@ -113,13 +114,10 @@ function DraftCard({ draft, onDecided }: { draft: Draft; onDecided: () => void }
 
   return (
     <Card>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Reply draft #{draft.id}</h2>
-        <StatusBadge status={draft.status} />
-      </div>
+      <CardTitle aside={<StatusBadge status={draft.status} />}>Reply draft #{draft.id}</CardTitle>
 
       {!draft.answerable && (
-        <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mb-3 rounded-lg border border-warn/30 bg-warn-soft px-3 py-2 text-xs text-warn">
           No documented answer was found{draft.gated ? " (search confidence too low)" : ""}, so this is an escalation
           template, not AI-written advice.
         </p>
@@ -135,9 +133,14 @@ function DraftCard({ draft, onDecided }: { draft: Draft; onDecided: () => void }
         className="w-full resize-y rounded-lg border border-border bg-background p-3 text-sm leading-relaxed outline-none focus:border-accent read-only:opacity-80"
       />
       {draft.citations.length > 0 && (
-        <p className="mt-2 text-xs text-muted">
-          Based on: {draft.citations.map((c) => c.doc_id).join(", ")}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+          Based on
+          {draft.citations.map((c) => (
+            <span key={c.doc_id} title={c.title} className="rounded-md bg-background px-1.5 py-0.5 font-mono text-[11px]">
+              {c.doc_id}
+            </span>
+          ))}
+        </div>
       )}
 
       {pending && (
@@ -211,5 +214,39 @@ function DraftCard({ draft, onDecided }: { draft: Draft; onDecided: () => void }
         </details>
       )}
     </Card>
+  );
+}
+
+const STEP_LABELS = ["Customer question", "AI draft", "Human review", "Decision"];
+
+function Steps({ status, generating }: { status: string; generating: boolean }) {
+  // Index of the current step.
+  const current = generating ? 1 : { new: 1, rejected: 1, pending: 2, approved: 3 }[status] ?? 1;
+  const doneAll = status === "approved";
+  return (
+    <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs" aria-label="Ticket progress">
+      {STEP_LABELS.map((label, i) => {
+        const done = i < current || doneAll;
+        const active = i === current && !doneAll;
+        return (
+          <li key={label} className="flex items-center gap-3">
+            <span
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-medium ${
+                done
+                  ? "border-accent bg-accent-soft text-accent"
+                  : active
+                    ? "border-accent text-foreground"
+                    : "border-border text-muted"
+              }`}
+              aria-current={active ? "step" : undefined}
+            >
+              <span className="font-mono">{done ? "✓" : i + 1}</span>
+              {label}
+            </span>
+            {i < STEP_LABELS.length - 1 && <span className="h-px w-6 bg-border" aria-hidden />}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
