@@ -11,7 +11,7 @@ export const PROFILE = {
   bio: "I build LLM systems that are measured, not just demoed: retrieval, evaluation, and the product around them. Before my master's I worked for a year as a full-stack developer at Stammer.ai, shipping React and TypeScript products.",
   photo: "/me.jpg" as string | null,
   github: "https://github.com/Husnain-allly",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
+  linkedin: "https://www.linkedin.com/in/husnain-ali-fullstack",
   email: "", // optional
   repo: "https://github.com/Husnain-allly/werkflow",
 };
