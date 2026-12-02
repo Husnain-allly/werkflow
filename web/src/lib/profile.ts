@@ -9,7 +9,7 @@ export const PROFILE = {
   location: "Passau, Germany",
   openTo: "Werkstudent & junior AI/ML roles",
   bio: "I build LLM systems that are measured, not just demoed: retrieval, evaluation, and the product around them. Before my master's I worked for a year as a full-stack developer at Stammer.ai, shipping React and TypeScript products.",
-  photo: null as string | null, // e.g. "/me.jpg"
+  photo: "/me.jpg" as string | null,
   github: "https://github.com/Husnain-allly",
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
   email: "", // optional
