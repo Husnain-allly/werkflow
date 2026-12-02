@@ -40,3 +40,13 @@ class VectorRetriever:
         for _, doc_id, score in self.search_chunks(query, k * self.chunks_per_doc_k):
             best.setdefault(doc_id, score)
         return list(best.items())[:k]
+
+    def passage_rows(self, doc_ids: list[str], lead_chunks: int, chunk_ids: list[int]) -> list[tuple[str, int, str]]:
+        """(doc_id, chunk_idx, text) for the first `lead_chunks` chunks of each doc plus the given chunk ids."""
+        return self.conn.execute(
+            """
+            SELECT doc_id, chunk_idx, text FROM chunks
+            WHERE (doc_id = ANY(%s) AND chunk_idx < %s) OR id = ANY(%s)
+            """,
+            (doc_ids, lead_chunks, chunk_ids),
+        ).fetchall()

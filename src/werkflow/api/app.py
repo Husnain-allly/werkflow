@@ -10,10 +10,13 @@ import os
 import time
 from contextlib import asynccontextmanager
 
+import requests
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from werkflow.api.ratelimit import from_env as rate_limiter_from_env
 from werkflow.api.services import Services, build_services, load_eval_summary
 from werkflow.drafting import draft_reply
 from werkflow.store import DraftStateError
@@ -138,11 +141,34 @@ def create_app(services: Services | None = None) -> FastAPI:
     def svc(request: Request) -> Services:
         return request.app.state.services
 
-    @app.get("/api/health")
-    def health():
-        return {"status": "ok"}
+    limiter = rate_limiter_from_env(os.environ.get("WERKFLOW_RATE_LIMIT"), os.environ.get("WERKFLOW_DAILY_LIMIT"))
 
-    @app.post("/api/ask", response_model=AskResponse)
+    def rate_limited(request: Request) -> None:
+        """Applied to endpoints that may call the LLM."""
+        if limiter is None:
+            return
+        fwd = request.headers.get("x-forwarded-for", "")
+        client = fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+        message = limiter.check(client)
+        if message:
+            raise HTTPException(429, message)
+
+    @app.exception_handler(requests.RequestException)
+    def llm_unavailable(request: Request, exc: requests.RequestException):
+        # The LLM provider failed (quota, outage, Ollama not running): say so instead of a bare 500.
+        return JSONResponse(status_code=503, content={"detail": "The language model is not available right now. Please try again in a minute."})
+
+    @app.get("/api/health")
+    def health(request: Request):
+        llm = getattr(getattr(request.app.state, "services", None), "llm", None)
+        return {
+            "status": "ok",
+            "demo": os.environ.get("WERKFLOW_DEMO", "") == "1",
+            "llm_model": getattr(llm, "model", None),
+            "llm_provider": "groq" if type(llm).__name__ == "OpenAICompatLLM" else "ollama",
+        }
+
+    @app.post("/api/ask", response_model=AskResponse, dependencies=[Depends(rate_limited)])
     def ask(req: AskRequest, s: Services = Depends(svc)):
         return run_ask(s, req.question)[0]
 
@@ -167,7 +193,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(404, "ticket not found")
         return TicketDetail(id=t.id, subject=t.subject, body=t.body, drafts=[draft_out(d) for d in s.store.for_ticket(t.id)])
 
-    @app.post("/api/tickets/{ticket_id}/draft", response_model=DraftCreated)
+    @app.post("/api/tickets/{ticket_id}/draft", response_model=DraftCreated, dependencies=[Depends(rate_limited)])
     def create_draft(ticket_id: str, s: Services = Depends(svc)):
         t = s.tickets.get(ticket_id)
         if t is None:

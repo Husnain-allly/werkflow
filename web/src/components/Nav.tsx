@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RuntimePill } from "./ServerInfo";
 
 const LINKS = [
   { href: "/", label: "Ask" },
@@ -53,10 +54,7 @@ export function NavBar({ path }: { path: string | null }) {
           ))}
         </ul>
         <div className="ml-auto hidden items-center gap-3 lg:flex">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-good" aria-hidden />
-            Runs locally · €0 per query
-          </span>
+          <RuntimePill />
           <a
             href="https://github.com/Husnain-allly/werkflow"
             target="_blank"

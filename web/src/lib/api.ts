@@ -76,6 +76,8 @@ export type EvalSummary = {
   } | null;
 };
 
+export type ServerInfo = { status: string; demo: boolean; llm_model: string | null; llm_provider: "groq" | "ollama" };
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -105,6 +107,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  health: () => request<ServerInfo>("/api/health"),
   ask: (question: string) => request<AskResponse>("/api/ask", { method: "POST", body: JSON.stringify({ question }) }),
   tickets: (limit = 50, offset = 0) => request<TicketSummary[]>(`/api/tickets?limit=${limit}&offset=${offset}`),
   ticketStats: () => request<TicketStats>("/api/tickets/stats"),
@@ -121,3 +124,22 @@ export const api = {
   document: (docId: string) => request<DocumentOut>(`/api/documents/${encodeURIComponent(docId)}`),
   evaluation: () => request<EvalSummary>("/api/eval"),
 };
+
+// One shared request for server info (nav pill + demo banner).
+let infoPromise: Promise<ServerInfo | null> | null = null;
+export function serverInfo(): Promise<ServerInfo | null> {
+  infoPromise ??= api.health().catch(() => null);
+  return infoPromise;
+}
+
+/** Human-readable model name, e.g. "llama-3.3-70b-versatile" -> "Llama 3.3 70B". */
+export function modelLabel(model: string | null): string {
+  if (!model) return "LLM";
+  if (model.startsWith("qwen3:4b")) return "Qwen3 4B";
+  const base = model.split("/").pop() ?? model;
+  return base
+    .replace(/-(versatile|instant|preview|instruct)$/i, "")
+    .split(/[-_:]/)
+    .map((w) => (/^\d+b$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}

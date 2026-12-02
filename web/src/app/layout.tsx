@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Nav, NavBar } from "@/components/Nav";
+import { DemoBanner } from "@/components/ServerInfo";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<NavBar path={null} />}>
           <Nav />
         </Suspense>
+        <DemoBanner />
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">{children}</main>
         <footer className="border-t border-border">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-muted">

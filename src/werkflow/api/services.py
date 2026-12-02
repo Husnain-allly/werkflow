@@ -41,23 +41,37 @@ class Services:
 
 
 def build_services(embedding_model: str = "bge-small-en") -> Services:
+    """Postgres + pgvector by default. WERKFLOW_BACKEND=memory (hosted demo): vectors from
+    WERKFLOW_VECTORS_DIR (default data/deploy) and an in-memory draft store, no database."""
+    import os
+
     from werkflow.data.techqa import load_corpus, load_questions
-    from werkflow.db import connect
     from werkflow.gate import Gate
-    from werkflow.llm import OllamaLLM
+    from werkflow.llm import make_llm
     from werkflow.rag import RagPipeline
     from werkflow.retrieval.bm25 import BM25Retriever
     from werkflow.retrieval.hybrid import HybridRetriever
-    from werkflow.retrieval.vector import VectorRetriever
-    from werkflow.store import DraftStore
 
     docs = load_corpus(RAW)
-    bm25, vector = BM25Retriever(docs), VectorRetriever(embedding_model)
-    llm = OllamaLLM()
+    bm25 = BM25Retriever(docs)
+    if os.environ.get("WERKFLOW_BACKEND", "postgres") == "memory":
+        from werkflow.retrieval.memory_vector import MemoryVectorRetriever
+        from werkflow.store import MemoryDraftStore
+
+        vector = MemoryVectorRetriever(os.environ.get("WERKFLOW_VECTORS_DIR", ROOT / "data" / "deploy"), embedding_model)
+        store = MemoryDraftStore()
+    else:
+        from werkflow.db import connect
+        from werkflow.retrieval.vector import VectorRetriever
+        from werkflow.store import DraftStore
+
+        vector = VectorRetriever(embedding_model)
+        store = DraftStore(connect())
+    llm = make_llm()
     rag = RagPipeline(HybridRetriever([bm25, vector]), vector, llm, gate=Gate.load(), gate_retrievers=(bm25, vector))
     # Inbox: real customer questions from the held-out DEV split.
     tickets = {q.id: ticket_from_question(q.id, q.question) for q in load_questions(RAW) if q.split == "DEV"}
-    return Services(rag, llm, DraftStore(connect()), {d.id: d.text for d in docs}, tickets)
+    return Services(rag, llm, store, {d.id: d.text for d in docs}, tickets)
 
 
 def load_eval_summary() -> dict:

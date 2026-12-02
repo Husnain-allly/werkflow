@@ -65,7 +65,7 @@ export function TicketView() {
                   : "WerkFlow searches the documentation and drafts a reply. Nothing is sent until you approve it."}
               </p>
               {generating ? (
-                <Spinner label="Searching and drafting (20–40 s on a laptop GPU)" />
+                <Spinner label="Searching and drafting (a few seconds; up to 40 s with a local model)" />
               ) : (
                 <Button onClick={generate}>Generate draft</Button>
               )}

@@ -158,13 +158,7 @@ class RagPipeline:
         for cid, doc_id, _ in self.vector.search_chunks(question, 100):
             if doc_id in doc_ids and len(hits.setdefault(doc_id, [])) < self.hit_chunks:
                 hits[doc_id].append(cid)
-        rows = self.vector.conn.execute(
-            """
-            SELECT doc_id, chunk_idx, text FROM chunks
-            WHERE (doc_id = ANY(%s) AND chunk_idx < %s) OR id = ANY(%s)
-            """,
-            (doc_ids, self.lead_chunks, [c for ids in hits.values() for c in ids]),
-        ).fetchall()
+        rows = list(self.vector.passage_rows(doc_ids, self.lead_chunks, [c for ids in hits.values() for c in ids]))
         # Keep retrieval order of documents, chunk order within a document.
         rows.sort(key=lambda r: (doc_ids.index(r[0]), r[1]))
         return [Passage(i, doc_id, text) for i, (doc_id, _, text) in enumerate(rows, start=1)]

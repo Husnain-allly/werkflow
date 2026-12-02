@@ -8,8 +8,9 @@ decision raises, so a reply cannot be silently changed after review.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime
+import threading
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 
 from psycopg.types.json import Jsonb
 
@@ -134,3 +135,79 @@ class DraftStore:
             "SELECT action, actor, at, details FROM audit_log WHERE draft_id = %s ORDER BY at, id", (draft_id,)
         ).fetchall()
         return [{"action": a, "actor": b, "at": c.isoformat(), "details": d} for a, b, c, d in rows]
+
+
+class MemoryDraftStore:
+    """Same behaviour as DraftStore, kept in process memory (hosted demo: resets on restart).
+
+    Thread-safe (FastAPI runs sync endpoints in a thread pool). Keeps at most `max_drafts`;
+    the oldest are dropped first so a public demo cannot grow without bound.
+    """
+
+    def __init__(self, max_drafts: int = 2000):
+        self._lock = threading.Lock()
+        self._drafts: dict[int, Draft] = {}
+        self._audit: dict[int, list[dict]] = {}
+        self._next_id = 1
+        self.max_drafts = max_drafts
+
+    @staticmethod
+    def _now() -> datetime:
+        return datetime.now(timezone.utc)
+
+    def _log(self, draft_id: int, action: str, actor: str, details: dict | None = None) -> None:
+        self._audit.setdefault(draft_id, []).append(
+            {"action": action, "actor": actor, "at": self._now().isoformat(), "details": details or {}}
+        )
+
+    def create(self, ticket_id: str, draft_text: str, answerable: bool, gated: bool, citations: list, model: str) -> Draft:
+        with self._lock:
+            d = Draft(self._next_id, ticket_id, "pending", draft_text, None, answerable, gated, list(citations), model,
+                      self._now(), None, None, None)
+            self._next_id += 1
+            self._drafts[d.id] = d
+            self._log(d.id, "created", "system", {"model": model, "answerable": answerable, "gated": gated})
+            while len(self._drafts) > self.max_drafts:
+                oldest = next(iter(self._drafts))
+                self._drafts.pop(oldest)
+                self._audit.pop(oldest, None)
+            return d
+
+    def get(self, draft_id: int) -> Draft | None:
+        return self._drafts.get(draft_id)
+
+    def for_ticket(self, ticket_id: str) -> list[Draft]:
+        return sorted((d for d in list(self._drafts.values()) if d.ticket_id == ticket_id), key=lambda d: d.id, reverse=True)
+
+    def latest_status(self) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for d in sorted(list(self._drafts.values()), key=lambda d: d.id):
+            out[d.ticket_id] = d.status
+        return out
+
+    def _decide(self, draft_id: int, status: str, reviewer: str, final_text: str | None, note: str | None) -> Draft:
+        with self._lock:
+            d = self._drafts.get(draft_id)
+            if d is None:
+                raise KeyError(draft_id)
+            if d.status != "pending":
+                raise DraftStateError(f"draft {draft_id} is already {d.status}")
+            d = replace(d, status=status, final_text=final_text, note=note, reviewer=reviewer, decided_at=self._now())
+            self._drafts[draft_id] = d
+            details = {"edited": final_text is not None and final_text != d.draft_text} if status == "approved" else {"note": note}
+            self._log(draft_id, status, reviewer, details)
+            return d
+
+    def approve(self, draft_id: int, reviewer: str, final_text: str | None = None) -> Draft:
+        d = self.get(draft_id)
+        if d is None:
+            raise KeyError(draft_id)
+        return self._decide(draft_id, "approved", reviewer, (final_text or d.draft_text).strip(), None)
+
+    def reject(self, draft_id: int, reviewer: str, note: str) -> Draft:
+        if not note.strip():
+            raise ValueError("a rejection needs a note explaining why")
+        return self._decide(draft_id, "rejected", reviewer, None, note.strip())
+
+    def audit_trail(self, draft_id: int) -> list[dict]:
+        return list(self._audit.get(draft_id, []))

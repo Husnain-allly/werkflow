@@ -111,7 +111,7 @@ export default function AskPage() {
       {error && <ErrorBox message={error} />}
       {loading && (
         <div className="space-y-3">
-          <Spinner label="Searching 28,481 documents and checking the evidence (about 20 s on a laptop GPU)" />
+          <Spinner label="Searching 28,481 documents and checking the evidence (a few seconds; up to 20 s with a local model)" />
           <HowItWorks running />
         </div>
       )}
