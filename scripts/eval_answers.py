@@ -21,7 +21,7 @@ from tqdm import tqdm
 from werkflow.data.techqa import load_corpus, load_questions
 from werkflow.eval.answer_metrics import token_f1
 from werkflow.eval.metrics import mean
-from werkflow.llm import OllamaLLM
+from werkflow.llm import OllamaLLM, OpenAICompatLLM
 from werkflow.rag import RagAnswer, RagPipeline
 from werkflow.retrieval.bm25 import BM25Retriever
 from werkflow.retrieval.hybrid import HybridRetriever
@@ -41,6 +41,7 @@ def main() -> None:
     p.add_argument("--split", choices=["TRAIN", "DEV"], default="DEV")
     p.add_argument("--limit", type=int, default=0, help="random sample of N questions (seeded)")
     p.add_argument("--llm", default="qwen3:4b-instruct")
+    p.add_argument("--provider", choices=["ollama", "groq"], default="ollama", help="groq reads GROQ_API_KEY from env or .env")
     p.add_argument("--top-docs", type=int, default=3)
     p.add_argument("--prompt", default="v3", choices=["v1", "v2", "v3"])
     p.add_argument("--tag", default="", help="label for this run, e.g. prompt-v2")
@@ -52,8 +53,14 @@ def main() -> None:
 
     docs = load_corpus(RAW)
     vector = VectorRetriever("bge-small-en")
+    if args.provider == "groq":
+        from deploy_hf_space import read_env_key  # same .env reader as the deploy script
+
+        llm = OpenAICompatLLM(args.llm, read_env_key("GROQ_API_KEY") or "")
+    else:
+        llm = OllamaLLM(args.llm)
     rag = RagPipeline(
-        HybridRetriever([BM25Retriever(docs), vector]), vector, OllamaLLM(args.llm), top_docs=args.top_docs,
+        HybridRetriever([BM25Retriever(docs), vector]), vector, llm, top_docs=args.top_docs,
         prompt=args.prompt,
     )
 
@@ -126,7 +133,7 @@ def main() -> None:
         "output_tokens_mean": round(mean([r["output_tokens"] for r in rows])),
     }
 
-    name = f"answers_{args.llm.replace(':', '-')}_{args.split.lower()}"
+    name = f"answers_{args.llm.replace(':', '-').replace('/', '-')}_{args.split.lower()}"
     if args.limit:
         name += f"_sample{args.limit}"
     if args.tag:

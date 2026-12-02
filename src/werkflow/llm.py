@@ -158,7 +158,7 @@ def make_llm():
     provider = os.environ.get("WERKFLOW_LLM", "ollama").lower()
     model = os.environ.get("WERKFLOW_LLM_MODEL")
     if provider == "groq":
-        return OpenAICompatLLM(model or "llama-3.3-70b-versatile", os.environ.get("GROQ_API_KEY", ""))
+        return OpenAICompatLLM(model or "qwen/qwen3.8-27b", os.environ.get("GROQ_API_KEY", ""))
     if provider == "ollama":
         return OllamaLLM(model or "qwen3:4b-instruct")
     raise ValueError(f"unknown WERKFLOW_LLM: {provider}")

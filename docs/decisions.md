@@ -195,3 +195,31 @@ resamples, both systems scored on the same resample:
 Single numbers are wide (+/- ~10 points), so they should be read as ranges. The paired
 difference is not: it is positive in 99.9% of resamples. Precision is computed over
 answers given, so the gated system's interval is wider (92 answers vs 161).
+
+## 018: Live-demo LLM: Qwen3.8 27B on Groq, chosen on the same TRAIN sample
+The laptop cannot serve visitors, so the hosted demo calls an OpenAI-compatible API
+(Groq, free tier). Candidates were the Groq models available to the account; raw outputs
+were checked first (lesson from 011), then the same 40-question TRAIN sample and prompt v3:
+
+| 40 TRAIN questions | Answers answerable | Abstains on unanswerable | Decision acc. | Hit 512-token cap |
+|---|---|---|---|---|
+| qwen3:4b-instruct (local, 011) | 65% | 43% | 58% | 0 |
+| **qwen/qwen3.8-27b (Groq)** | 73% | 36% | **60%** | 0 |
+| openai/gpt-oss-120b (Groq) | 62% | 21% | 47.5% | 11 |
+
+gpt-oss spends its hidden reasoning inside the output budget, so 11/40 replies were cut off.
+Qwen3.8 27B is about as accurate as the local model and answers in ~1 s instead of ~20 s,
+but abstains less on its own, so the confidence gate (012) matters even more. The published
+DEV numbers stay the Qwen3 4B ones; the site says so in a banner.
+
+## 019: Hosting: AWS Lambda (container) + Amplify, no database
+Hugging Face now requires a paid plan for Docker Spaces; Render/Koyeb free tiers have 512 MB
+(the API needs ~1.3 GB). On AWS (Region fixed to eu-north-1, where App Runner is not offered):
+- API: Lambda container image (arm64, 3 GB) behind a public Function URL. Scales to zero, so
+  it costs ~nothing at demo traffic. Vectors load from files (exact search, same DEV Recall@5
+  as pgvector: 114/160) and drafts live in memory (`WERKFLOW_BACKEND=memory`).
+- Trade-off accepted: a cold start takes 30-70 s (init > Lambda's 10 s on-demand limit, so
+  Lambda re-runs it inside the first request). SnapStart would cut it to ~1-2 s for
+  ~$8/month; rejected for now.
+- Abuse limits: app-level rate limit (8/min per client, 400/day), Lambda account concurrency 10.
+- Frontend: Amplify Gen 3 (free Basic plan) from `web/`; `NEXT_PUBLIC_API_URL` set per environment.

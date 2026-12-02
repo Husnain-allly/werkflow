@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { modelLabel, serverInfo, type ServerInfo } from "@/lib/api";
 
-function useServerInfo() {
+export function useServerInfo() {
   const [info, setInfo] = useState<ServerInfo | null>(null);
   useEffect(() => {
     let live = true;

@@ -8,7 +8,7 @@ export const metadata = { title: "About · WerkFlow" };
 const STEPS = [
   ["Find the right documents", "Keyword search (BM25) and meaning search (vectors in pgvector) run in parallel; their rankings are fused. The keyword tokenizer keeps versions and error codes like 4.1.1.1 or SQL0805N intact."],
   ["Decide if the evidence is good enough", "A small classifier looks at 7 signals from the search, for example whether both searches agree. If confidence is low, WerkFlow answers “not found” and never calls the LLM."],
-  ["Answer only from the sources", "A local LLM (Qwen3 4B via Ollama) gets the top 3 documents as numbered sources. It must cite them, or say the documents don't cover the question."],
+  ["Answer only from the sources", "An open LLM gets the top 3 documents as numbered sources: Qwen3 4B on a laptop via Ollama (where the evaluation was run), Qwen3.8 27B via Groq in the live demo. It must cite them, or say the documents don't cover the question."],
   ["A person decides", "In the support inbox, the answer becomes a reply draft. A reviewer edits it and approves or rejects it. Every decision is stored in an audit log."],
 ];
 
@@ -20,10 +20,11 @@ const RESULTS = [
 ];
 
 const STACK: [string, string[]][] = [
-  ["AI / ML", ["Python", "PyTorch (Apple MPS)", "sentence-transformers", "bge-small embeddings", "bm25s", "scikit-learn", "Ollama · Qwen3 4B"]],
+  ["AI / ML", ["Python", "PyTorch (Apple MPS)", "sentence-transformers", "bge-small embeddings", "bm25s", "scikit-learn", "Ollama · Qwen3 4B", "Groq · Qwen3.8 27B"]],
   ["Data", ["PostgreSQL", "pgvector (HNSW)", "NVIDIA TechQA-RAG-Eval"]],
   ["Backend", ["FastAPI", "Pydantic", "MCP server"]],
   ["Frontend", ["TypeScript", "Next.js 16", "React 19", "Tailwind CSS 4"]],
+  ["Cloud", ["AWS Lambda (container, arm64)", "Amazon ECR", "AWS Amplify", "IAM"]],
   ["Engineering", ["Docker", "GitHub Actions CI", "pytest"]],
 ];
 

@@ -1,0 +1,32 @@
+# WerkFlow API as an AWS Lambda container image (arm64 / Graviton).
+# No database: vectors from data/deploy, drafts in memory (demo mode). LLM: Groq.
+FROM public.ecr.aws/lambda/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 HF_HOME=/var/task/.hf-cache
+WORKDIR ${LAMBDA_TASK_ROOT}
+
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+# Editable install keeps code in /var/task/src, so paths to artifacts/ and data/ resolve.
+RUN pip install --no-cache-dir -e ".[lambda]"
+
+COPY scripts/download_techqa.py ./scripts/
+RUN python scripts/download_techqa.py \
+ && python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"
+
+COPY artifacts ./artifacts
+COPY results ./results
+COPY data/deploy ./data/deploy
+
+ENV WERKFLOW_BACKEND=memory \
+    WERKFLOW_DEMO=1 \
+    WERKFLOW_LLM=groq \
+    WERKFLOW_RATE_LIMIT=8/60 \
+    WERKFLOW_DAILY_LIMIT=400 \
+    WERKFLOW_CORS=* \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
+CMD ["werkflow.api.lambda_handler.handler"]

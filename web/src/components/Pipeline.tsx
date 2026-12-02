@@ -1,13 +1,14 @@
 "use client";
 
-import type { AskResponse } from "@/lib/api";
+import { modelLabel, type AskResponse } from "@/lib/api";
+import { useServerInfo } from "./ServerInfo";
 
 type StepState = "done" | "skipped" | "stopped" | "running" | "idle";
 
 const STEPS = [
   { title: "Retrieve", body: "BM25 keyword search + vector search (pgvector), fused with RRF. Top 3 technotes." },
   { title: "Confidence gate", body: "A small classifier on 7 retrieval signals. Weak evidence means abstain, no LLM call." },
-  { title: "Grounded answer", body: "Local LLM (Qwen3 4B) answers only from numbered sources, or says not found." },
+  { title: "Grounded answer", body: "An open LLM (Qwen3) answers only from numbered sources, or says not found." },
   { title: "Cited result", body: "Every claim links to a source. In the inbox, a person approves before anything is sent." },
 ];
 
@@ -45,6 +46,8 @@ export function HowItWorks({ running = false }: { running?: boolean }) {
 
 /** What actually happened for this question. */
 export function PipelineTrace({ result }: { result: AskResponse }) {
+  const info = useServerInfo();
+  const where = info?.llm_provider === "groq" ? "via Groq" : "local";
   const retrievalS = Math.max(0, result.total_seconds - result.llm_seconds);
   const docs = new Set(result.sources.map((s) => s.doc_id)).size;
   const steps: { title: string; detail: string; state: StepState }[] = [
@@ -56,7 +59,9 @@ export function PipelineTrace({ result }: { result: AskResponse }) {
     },
     {
       title: "LLM",
-      detail: result.gated ? "Skipped: no LLM call" : `${result.llm_seconds.toFixed(1)} s · Qwen3 4B local`,
+      detail: result.gated
+        ? "Skipped: no LLM call"
+        : `${result.llm_seconds.toFixed(1)} s · ${modelLabel(info?.llm_model ?? null)} ${where}`,
       state: result.gated ? "skipped" : "done",
     },
     {

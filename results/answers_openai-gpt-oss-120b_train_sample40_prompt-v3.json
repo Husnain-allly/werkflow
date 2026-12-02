@@ -1,0 +1,1128 @@
+{
+  "llm": "openai/gpt-oss-120b",
+  "retriever": "hybrid-bge-small-en",
+  "top_docs": 3,
+  "prompt": "v3",
+  "split": "TRAIN",
+  "summary": {
+    "n_questions": 40,
+    "n_answerable": 26,
+    "n_unanswerable": 14,
+    "answer_rate_on_answerable": 0.6154,
+    "abstain_rate_on_unanswerable": 0.2143,
+    "answerable_decision_accuracy": 0.475,
+    "gold_in_context_rate": 0.5769,
+    "answer_rate_when_gold_in_context": 0.8,
+    "cites_gold_when_answered": 0.5625,
+    "citation_precision_when_answered": 0.7083,
+    "errors": 0,
+    "hit_length_cap": 11,
+    "invalid_citation_answers": 0,
+    "token_f1_answerable": 0.163,
+    "token_f1_when_answered": 0.2648,
+    "seconds": {
+      "p50": 20.73,
+      "p95": 32.12
+    },
+    "prompt_tokens_mean": 2490,
+    "output_tokens_mean": 383
+  },
+  "timestamp": "2026-12-02T14:52:13+00:00",
+  "per_question": [
+    {
+      "id": "TRAIN_Q114",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 2,
+      "cited_precision": 0.5,
+      "invalid_citations": [],
+      "f1": 0.29585798816568043,
+      "answer": "The full security bulletin titled \u201cIBM Integration Bus and WebSphere Message Broker, upon installation, set incorrect permissions for an object (CVE\u20112016\u20110394)\u201d is available on IBM\u2019s support site. See the IBM document\u202fswg21985013 at\u202fhttps://www.ibm.com/support/docview.wss?uid=swg21985013 (English) or the Japanese version\u202fswg21995532 at\u202fhttps://www.ibm.com/support/docview.wss?uid=swg21995532. These pages contain the vulnerability description, affected products, CVSS scores, remediation (fix packs), and work\u2011around commands.",
+      "evidence": "Source\u202f1 (and also 2,\u202f4,\u202f5) describe the IBM Integration Bus/WebSphere Message Broker security bulletin for CVE\u20112016\u20110394.",
+      "reference": "CVEID: CVE-2016-0394 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2016-0394]\nDESCRIPTION: IBM Integration Bus and WebSphere Message broker set incorrect permissions for an object, which could allow a local attacker to manipulate certain files. \nCVSS Base Score: 4\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/112643 [https://exchange.xforce.ibmcloud.com/vulnerabilities/112643] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N)",
+      "context_docs": [
+        "swg21985013",
+        "swg21995532",
+        "swg21961734"
+      ],
+      "cited_docs": [
+        "swg21985013",
+        "swg21995532"
+      ],
+      "gold_docs": [
+        "swg21985013"
+      ],
+      "prompt_tokens": 4263,
+      "output_tokens": 489,
+      "seconds": 2.38
+    },
+    {
+      "id": "TRAIN_Q025",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The /tmp/javasharedresources directory holds the shared class cache used by WebSphere JVMs. If the cache is deleted while any JVM process is still running, the JVM may lose required class data, leading to failures such as blank pages and missing cache statistics. Before clearing the directory you must stop all WebSphere Application Server instances (including Deployment Manager, servers, and node agents), then clear the cache as described, and finally restart the JVMs. Alternatively, you can disable the shared cache by adding the JVM argument\u202f\u2011Xshareclasses:none so the directory is not used.",
+      "evidence": "Source\u202f4 discusses clearing the /tmp/javasharedresources cache and the requirement that no JVM be using it when the cache is removed.",
+      "reference": "-",
+      "context_docs": [
+        "swg21671740",
+        "swg21283827",
+        "swg21999967"
+      ],
+      "cited_docs": [
+        "swg21283827"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2237,
+      "output_tokens": 434,
+      "seconds": 1.51
+    },
+    {
+      "id": "TRAIN_Q281",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "None of the provided sources address support for SQL Server 2017 by the ITCAM/MSSQL monitoring agent.",
+      "reference": "-",
+      "context_docs": [
+        "swg21692150",
+        "swg21681722",
+        "swg21691284"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 1379,
+      "output_tokens": 238,
+      "seconds": 8.06
+    },
+    {
+      "id": "TRAIN_Q250",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.2222222222222222,
+      "answer": "The lack of UI changes is caused by an Oracle bug (17501296) in Oracle 11.2.0.4.0; applying Oracle\u2019s Patch\u202f17501296 resolves the problem.",
+      "evidence": "Source\u202f[1] directly addresses the issue of updates not appearing in the UI for Notice Questionnaire Templates or Hold Notices in IBM Atlas.",
+      "reference": "Please contact Oracle support and apply the Patch:17501296",
+      "context_docs": [
+        "swg21664126",
+        "swg21989918",
+        "swg21991296"
+      ],
+      "cited_docs": [
+        "swg21664126"
+      ],
+      "gold_docs": [
+        "swg21664126"
+      ],
+      "prompt_tokens": 831,
+      "output_tokens": 223,
+      "seconds": 6.86
+    },
+    {
+      "id": "TRAIN_Q228",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.37209302325581395,
+      "answer": "In DB2\u202f9.5 tablespaces that are not enabled for reclaimable storage, DB2 cannot release the freed extents back to",
+      "evidence": "Sources\u202f8\u202f(and\u202f6) discuss non\u2011reclaimable storage in DB2\u202f9.5 and note that while space cannot be returned to the OS, the freed pages remain available for reuse within the tablespace.",
+      "reference": "To use the reclaimable storage feature, make sure to create the DMS or automatic storage tablespaces in DB2 Version 9.7 or later.",
+      "context_docs": [
+        "swg21993613",
+        "swg21407883",
+        "swg21442682"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21438047"
+      ],
+      "prompt_tokens": 2525,
+      "output_tokens": 512,
+      "seconds": 22.75
+    },
+    {
+      "id": "TRAIN_Q142",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "Free up flash space before upgrading. Delete unnecessary files from the appliance\u2019s\u202fstore:///,\u202ftemp:///\u202fand\u202flocal:///\u202fdirectories (or otherwise remove extraneous files) as described in the Upgrade and Rollback Guide for Generation\u202f2 firmware. After cleaning up enough space, retry the firmware upgrade.",
+      "evidence": "Source\u202f1 (and also Source\u202f2) directly addresses the \u201cLoading firmware failed: Preserve user modified data failed: Insufficient flash space available\u201d error on WebSphere DataPower SOA appliances.",
+      "reference": "-",
+      "context_docs": [
+        "swg21295634",
+        "swg21506678",
+        "swg21662595"
+      ],
+      "cited_docs": [
+        "swg21295634"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2020,
+      "output_tokens": 238,
+      "seconds": 18.31
+    },
+    {
+      "id": "TRAIN_Q104",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.3578947368421053,
+      "answer": "By default, when an SCA module is updated (uninstalled and reinstalled), its internal SCA destinations on the SCA.SYSTEM bus are removed, and any messages still in those queues are lost. To prevent loss, set the JVM property\u202fSCA.recycleDestinations\u202fto\u202ffalse\u202ffor the module so the destinations (and their messages) are preserved during the update. Monitoring the queues for emptiness is not required if this property is used.",
+      "evidence": "Source 6 discusses SCA destinations being removed on module uninstall/reinstall and the option to preserve them, which directly addresses the concern about internal SCA queues being deleted during updates.",
+      "reference": "To resolve this issue, use the SCA.recycleDestinations custom Java\u2122 virtual machine (JVM) property for the module. Set the property to false to preserve SCA destinations.",
+      "context_docs": [
+        "swg21403984",
+        "swg27020512",
+        "swg21639375"
+      ],
+      "cited_docs": [
+        "swg21639375"
+      ],
+      "gold_docs": [
+        "swg21639375"
+      ],
+      "prompt_tokens": 2144,
+      "output_tokens": 325,
+      "seconds": 17.77
+    },
+    {
+      "id": "TRAIN_Q558",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "No source directly addresses the handshake_failure SSL error when importing a template from IPAS in UCD.",
+      "reference": "-",
+      "context_docs": [
+        "swg1PI50051",
+        "swg1PI51080",
+        "swg1PI54863"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2183,
+      "output_tokens": 160,
+      "seconds": 18.04
+    },
+    {
+      "id": "TRAIN_Q089",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "Source\u202f1 (and\u202f2) describe CVE\u2011201",
+      "reference": "CVEID:CVE-2015-2613 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2015-2613]\nDESCRIPTION:An unspecified vulnerability and Java SE Embedded related to the JCE component could allow a remote attacker to obtain sensitive information.\nCVSS Base Score: 5\nCVSS Temporal Score: Seehttps://exchange.xforce.ibmcloud.com/vulnerabilities/104734 [https://exchange.xforce.ibmcloud.com/vulnerabilities/104734]for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (AV:N/AC:L/Au:N/C:P/I:N/A:N)",
+      "context_docs": [
+        "swg21965955",
+        "swg21972124",
+        "swg21701245"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21965955"
+      ],
+      "prompt_tokens": 3128,
+      "output_tokens": 512,
+      "seconds": 26.0
+    },
+    {
+      "id": "TRAIN_Q432",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "Edit the\u202fweb.config\u202ffile under\u202f\\Datacap\\RV2\u202fand change the line\u202f<add key=\"EnableLDAP\" value=\"true\"/>\u202fto\u202f<add key=\"EnableLDAP\" value=\"false\"/>. Save the file and restart IIS for RV2; the server will then receive the correct user ID and password and LDAP authentication should succeed.",
+      "evidence": "Source\u202f2 discusses Datacap\u202f9.0.1 login failures caused by a blank user ID when EnableLDAP is set to true, which matches the LDAP login problem described.",
+      "reference": "-",
+      "context_docs": [
+        "swg22011153",
+        "swg21621978",
+        "swg1PK22395"
+      ],
+      "cited_docs": [
+        "swg22011153"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2233,
+      "output_tokens": 486,
+      "seconds": 21.17
+    },
+    {
+      "id": "TRAIN_Q032",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The exception occurs",
+      "evidence": "Source\u202f2 describes the same product (IBM WCM) and the same AccessDeniedException error when a user cannot access content that should be authorized.",
+      "reference": "-",
+      "context_docs": [
+        "swg1PM01634",
+        "swg1PM34525",
+        "swg1PK66393"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 4034,
+      "output_tokens": 512,
+      "seconds": 32.99
+    },
+    {
+      "id": "TRAIN_Q030",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "No source addresses DataPower SHA-2 support.",
+      "reference": "Yes, if a Certificate Authority(CA) signs a certificate using SHA2(SHA-256), IBM Websphere DataPower SOA Appliance can validate CA's signature on the certificate while building trust chain from the DataPower ValCred.",
+      "context_docs": [
+        "swg21967220",
+        "swg21418982",
+        "swg21651069"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21406783"
+      ],
+      "prompt_tokens": 1253,
+      "output_tokens": 246,
+      "seconds": 13.3
+    },
+    {
+      "id": "TRAIN_Q095",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The End of Support (EOS) date for both WebSphere Application Server v7.0 and v8.0 is April\u202f30\u202f2018.",
+      "evidence": "Source 1 discusses the EOS date for WebSphere Application Server v7.0 and v8.0.",
+      "reference": "-",
+      "context_docs": [
+        "swg22014521",
+        "nas8N1022521",
+        "swg27008725"
+      ],
+      "cited_docs": [
+        "swg22014521"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2534,
+      "output_tokens": 409,
+      "seconds": 20.6
+    },
+    {
+      "id": "TRAIN_Q223",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.35294117647058826,
+      "answer": "In DB2\u202fV10.1 and later a code change makes the off\u2011line backup command temporarily unavailable while a CONNECT request is processed. When a database is quiesced, a rapid CONNECT attempt (e.g., from a script) briefly re\u2011activates the database, causing the backup to be blocked and the SQL20157N (or SQL1035N) error to be returned. This short\u2011window behavior does not exist in V9.7, so the error does not occur there",
+      "evidence": "Source\u202f2 (and\u202f6) describe the off\u2011line backup failure with SQL20157N on a quiesced DB after moving to DB2\u202fV10.1/V10.5.",
+      "reference": "Because of the code change in V10.1 GA, the off-line backup command could be blocked for short period of time while connect database command is executed.",
+      "context_docs": [
+        "swg21979667",
+        "swg1IC64509",
+        "swg21980030"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21979667"
+      ],
+      "prompt_tokens": 3025,
+      "output_tokens": 512,
+      "seconds": 26.94
+    },
+    {
+      "id": "TRAIN_Q238",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 2,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The full security bulletin can be viewed on IBM\u2019s support site at\u202fhttp://www\u201101.ibm.com/support/docview.wss?uid=swg22011695\u202f(the IBM Integration Bus Web UI security vulnerability bulletin). Additional information and related links are also listed on the IBM Secure Engineering Web Portal.",
+      "evidence": "Source\u202f1 (and also Source\u202f3) describe the IBM Integration Bus Web UI security vulnerability (CVE\u20112017\u20111694).",
+      "reference": "-",
+      "context_docs": [
+        "swg22012039",
+        "swg22011695",
+        "swg22009250"
+      ],
+      "cited_docs": [
+        "swg22012039",
+        "swg22011695"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 3387,
+      "output_tokens": 419,
+      "seconds": 28.52
+    },
+    {
+      "id": "TRAIN_Q517",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.25000000000000006,
+      "answer": "Open the S\u2011TAP Certification screen on the Guardium appliance and clear the \u201cS\u2011TAP Approval Needed\u201d checkbox; then the STAP will connect and appear in S\u2011TAP Control.",
+      "evidence": "Source\u202f[1] describes the exact same STAP connection failures and log messages.",
+      "reference": "Uncheck the Approval box and the S-TAPs should start connecting .",
+      "context_docs": [
+        "swg22009818",
+        "swg21684016",
+        "swg21660372"
+      ],
+      "cited_docs": [
+        "swg22009818"
+      ],
+      "gold_docs": [
+        "swg22009818"
+      ],
+      "prompt_tokens": 1738,
+      "output_tokens": 250,
+      "seconds": 15.7
+    },
+    {
+      "id": "TRAIN_Q027",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.22727272727272727,
+      "answer": "The failure is caused by an unsupported JDBC driver. The driver you are using does not implement\u202fPreparedStatement.setBinaryStream, which violates WebSphere Portal\u202f8\u2019s JDBC prerequisites. Upgrade or replace the driver with a version that meets the Portal\u202f8 (or 8.5) requirements (e.g., use the correct\u202fojdbc6.jar\u202for the driver version listed in the Portal V8.0 system requirements), update any WebSphere variables that reference the old JAR, and restart the Portal server.",
+      "evidence": "Source\u202f1 (and\u202f2) describe the same Portal version and the same \u201cCould not save object in repository\u2026 PreparedStatement.setBinaryStream\u201d error when using administration portlets.",
+      "reference": "The JDBC driver does not meet WebSphere Portal v8's prerequisites.",
+      "context_docs": [
+        "swg21611699",
+        "swg21633965",
+        "swg21672698"
+      ],
+      "cited_docs": [
+        "swg21611699"
+      ],
+      "gold_docs": [
+        "swg21611699"
+      ],
+      "prompt_tokens": 3048,
+      "output_tokens": 405,
+      "seconds": 24.85
+    },
+    {
+      "id": "TRAIN_Q574",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.15602836879432624,
+      "answer": "The full IBM Security Bulletin for the information\u2011disclosure vulnerability (CVE\u20112017\u20111126) is published as document\u202fswg22008470. You can view it on IBM\u2019s support site, for example at\u202fhttp://www\u201101.ibm.com/support/docview.wss?uid=swg24043943\u202f(and related links listed in the bulletin).",
+      "evidence": "Source\u202f1 (and\u202f2) describe the exact bulletin for CVE\u20112017\u20111126.",
+      "reference": "CVEID: CVE-2017-1126 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-1126]\nDESCRIPTION: IBM Integration Bus and WebSphere Message Broker could allow an unauthorized user to obtain sensitive information about software versions, which could lead to further attacks.\nCVSS Base Score: 5.3\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/121341 [https://exchange.xforce.ibmcloud.com/vulnerabilities/121341] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N)",
+      "context_docs": [
+        "swg22008470",
+        "swg22005382",
+        "swg22005566"
+      ],
+      "cited_docs": [
+        "swg22008470"
+      ],
+      "gold_docs": [
+        "swg22008470"
+      ],
+      "prompt_tokens": 3788,
+      "output_tokens": 381,
+      "seconds": 32.1
+    },
+    {
+      "id": "TRAIN_Q203",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "Source",
+      "reference": "Configure a server daemon to listen and capture the DataPower devices events.",
+      "context_docs": [
+        "swg1IT19589",
+        "swg21454483",
+        "swg21269136"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21269136"
+      ],
+      "prompt_tokens": 2560,
+      "output_tokens": 512,
+      "seconds": 23.22
+    },
+    {
+      "id": "TRAIN_Q429",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "No source addresses Portal 7.0.0.2 CF20 compatibility with DB2 JDBC driver versions such as 4.11.77 or 4.18.60.",
+      "reference": "IBM DB2 Universal JDBC Provider (XA) from DB2 z/OS (type 4) Version and future fix packs All Applicable AIX OS Requires APAR PK93123 for DB2 on z/OS V8.1 and V9.1. You can obtain the fix from DB2 on z/OS support or IBMLINK.",
+      "context_docs": [
+        "swg21686541",
+        "swg21462154",
+        "swg21611699"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg27020885"
+      ],
+      "prompt_tokens": 2118,
+      "output_tokens": 293,
+      "seconds": 17.77
+    },
+    {
+      "id": "TRAIN_Q225",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": 0.18367346938775508,
+      "answer": "The upgrade fails because the Deployment Manager, Portal Server, and the Portal Update Installer are running under different operating\u2011system users, causing a permissions problem that makes temporary files (e.g., /tmp/VirtualPortal.zip\u2026tmp) write\u2011protected or locked. Running all components as the same user (e.g., root) resolves the issue.",
+      "evidence": "Sources\u202f3\u202fand\u202f4 describe the Portal\u202f7.0.0.2 \u2192 CF29 upgrade failing with a wsadmin \u201cwrite protected or locked\u201d error.",
+      "reference": "To resolve the issue increase the was.notification.timeout to 1200 (seconds) in WP DeploymentService either from WebSphere Admin Console or Dmgr. \nIf the property is not listed under custom properties, please add the above property.\n\nRe-run the upgrade-profile task to proceed with migration.",
+      "context_docs": [
+        "swg21690482",
+        "swg21884042",
+        "swg21578509"
+      ],
+      "cited_docs": [
+        "swg21884042"
+      ],
+      "gold_docs": [
+        "swg21569953"
+      ],
+      "prompt_tokens": 3416,
+      "output_tokens": 333,
+      "seconds": 27.78
+    },
+    {
+      "id": "TRAIN_Q459",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The IBM Security Bulletin detailing the Apache Tomcat vulnerabilities (CVE\u20112017\u201112617, CVE\u20112017\u201112615) for IBM Integration Bus is available on IBM\u2019s support site at\u202fhttp://www.ibm.com/support/docview.wss?uid=swg22011500.  \nCIT",
+      "evidence": "Source\u202f1 (and\u202f3) describe the IBM Integration Bus security bulletin for CVE\u20112017\u201112617 and CVE\u20112017\u201112615.",
+      "reference": "-",
+      "context_docs": [
+        "swg22011680",
+        "swg22011500",
+        "swg22009250"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 3897,
+      "output_tokens": 512,
+      "seconds": 32.12
+    },
+    {
+      "id": "TRAIN_Q284",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "Follow IBM\u2019s optimization guidelines:\u202freview the ODM/JRules performance documentation; improve ruleset design by optimizing ruleflows, reducing execution time, avoiding infinite loops, and disabling BOM\u2011based serialization (set\u202fruleset.bom.enabled\u202fto\u202ffalse); size the RES engine pool appropriately; reduce ruleset parsing cost; increase the RES database connection pool and provision sufficient DB capacity; and lower logging overhead by fixing warnings/errors and setting the log level to\u202finfo\u202for lower. These steps collectively enhance rule execution and RES performance.",
+      "evidence": "Source\u202f1 (and also Source\u202f2) directly addresses improving rule execution and RES performance for ODM and WebSphere\u202fILOG\u202fJRules.",
+      "reference": "-",
+      "context_docs": [
+        "swg21589513",
+        "swg21589902",
+        "swg21589514"
+      ],
+      "cited_docs": [
+        "swg21589513"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2793,
+      "output_tokens": 435,
+      "seconds": 25.15
+    },
+    {
+      "id": "TRAIN_Q006",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "No source specifically addresses IBM Tivoli Network Manager (ITNM) and CVE\u20112017\u20113156.",
+      "reference": "CVEID: CVE-2017-3156 [http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-3156]\nDESCRIPTION: Apache CXF could provide weaker than expected security, caused by the failure to use the OAuth2 Hawk and JOSE MAC Validation code. A remote attacker could exploit this vulnerability using timing attacks to obtain sensitive information.\nCVSS Base Score: 5.9\nCVSS Temporal Score: See https://exchange.xforce.ibmcloud.com/vulnerabilities/130249 [https://exchange.xforce.ibmcloud.com/vulnerabilities/130249] for the current score\nCVSS Environmental Score*: Undefined\nCVSS Vector: (CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N)",
+      "context_docs": [
+        "swg22014078",
+        "swg22011984",
+        "swg22003397"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22008493"
+      ],
+      "prompt_tokens": 3956,
+      "output_tokens": 296,
+      "seconds": 32.45
+    },
+    {
+      "id": "TRAIN_Q163",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "Source 1 mentions IBM Case Manager but only states it is not vulnerable to the Apache Struts 2.x vulnerability; it does not confirm whether IBM Case Manager uses Apache Struts.",
+      "reference": "IBM Content Navigator is not vulnerable to the Apache Struts 2.x Vulnerability.",
+      "context_docs": [
+        "swg22000583",
+        "swg22001186",
+        "swg22009136"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg22000563"
+      ],
+      "prompt_tokens": 695,
+      "output_tokens": 311,
+      "seconds": 7.89
+    },
+    {
+      "id": "TRAIN_Q348",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.108843537414966,
+      "answer": "Verify the DB2 level of the ISAS core warehouse database (e.g.,\u202frun\u202f`db2 \"select versionnumber from sysibm.sysversions order by 1 desc\"`). If the version is",
+      "evidence": "Sources 1 and 2 describe DSM showing SQLCODE=-206 for a monitored database and how to resolve it.",
+      "reference": "Run the db2updvnn command according to the db2level of your monitored database: \n\n- For DB2 V9.7 run db2updv97 [https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V10.1 run db2updv10 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V10.5 run db2updv105 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command\n- For DB2 V11.1 run db2updv111 [https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0054449.html] command",
+      "context_docs": [
+        "swg21983739",
+        "swg21984534",
+        "swg21979616"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21983739"
+      ],
+      "prompt_tokens": 1837,
+      "output_tokens": 512,
+      "seconds": 16.09
+    },
+    {
+      "id": "TRAIN_Q159",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.3833333333333333,
+      "answer": "The connection fails because the Content Search Services client bundled with the Content Platform Engine (version\u202f5.2.0.2) is not compatible with the installed Content Search Services server (version\u202f2.1.0.0\u20111.1\u20114140.FP4). The client and server must run matching versions or compatible fix\u2011pack levels; upgrade or downgrade one side so the versions align.",
+      "evidence": "Source\u202f1 (and also Source\u202f2) describe the same product (IBM FileNet Content Platform Engine and Content Search Services) and the same error (client version\u202f5.2.0.2 not compatible with server version\u202f2.1.0.0\u20111.1\u20114140.FP4).",
+      "reference": "The version of the IBM FileNet Content Search Services client files that are included in the IBM FileNet Content Platform Engine must match the version IBM FileNet Content Search Services server. Please check the readme files for your installed IBM FileNet Content Platform Engine and IBM FileNet Content Search Services fix packs as they will include fix pack requirements.",
+      "context_docs": [
+        "swg22002444",
+        "swg27044022",
+        "swg21983805"
+      ],
+      "cited_docs": [
+        "swg22002444"
+      ],
+      "gold_docs": [
+        "swg22002444"
+      ],
+      "prompt_tokens": 3041,
+      "output_tokens": 421,
+      "seconds": 26.83
+    },
+    {
+      "id": "TRAIN_Q220",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The message means Decision Center cannot get the requested trace data because Decision Warehouse (DW) is not set up or not functioning. Ensure DW is installed, configured, and running; verify the trace options (output values, rules fired, ruleflow tasks, duration) are enabled only when DW is available. Then check the Rule Execution Server console for DW trace entries matching the test\u2019s date/time and review the target server logs for errors.",
+      "evidence": "Source\u202f1 (and\u202f2) describe the \u201cCannot retrieve execution traces on server\u202f<your server>\u201d message in DVS test suite results.",
+      "reference": "-",
+      "context_docs": [
+        "swg21627010",
+        "swg21449660",
+        "swg1RS02298"
+      ],
+      "cited_docs": [
+        "swg21627010"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2416,
+      "output_tokens": 357,
+      "seconds": 21.18
+    },
+    {
+      "id": "TRAIN_Q344",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 2,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "The BPEDB grows as process\u2011instance data accumulates; terminating or deleting instances in the Explorer does not automatically shrink the tablespace. To reclaim space you need to delete the completed process data at the database level\u2014run the\u202fdeleteCompletedProcessInstances.py\u202fscript (found in the\u202fadmin\u202fdirectory) to remove the rows, and then optionally reorganize or shrink the tablespace. Yes, the BPEDB size will continue to increase as more process instances are created unless you periodically clean up completed data.",
+      "evidence": "Sources 5, 6, 7, and 8 discuss BPEDB size growth caused by accumulated process data and describe using the\u202fdeleteCompletedProcessInstances.py\u202fscript (and related cleanup) to reduce the database size.",
+      "reference": "-",
+      "context_docs": [
+        "swg21419235",
+        "swg21432275",
+        "swg21381220"
+      ],
+      "cited_docs": [
+        "swg21432275",
+        "swg21381220"
+      ],
+      "gold_docs": [],
+      "prompt_tokens": 2936,
+      "output_tokens": 462,
+      "seconds": 24.4
+    },
+    {
+      "id": "TRAIN_Q094",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "",
+      "evidence": "No source specifically addresses injecting multiline messages into an MDB on a local WAS server.",
+      "reference": "-",
+      "context_docs": [
+        "swg27016582",
+        "swg27016507",
+        "swg27016581"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 2200,
+      "output_tokens": 235,
+      "seconds": 19.26
+    },
+    {
+      "id": "TRAIN_Q389",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "",
+      "reference": "Please see the list below. It is strongly recommended to review the platform information on IBM Software Product Compatibility Reports [http://publib.boulder.ibm.com/infocenter/prodguid/v1r0/clarity/index.jsp]. The installation of IBM SPSS Statistics software on Apple Macintosh OSX operating systems requires an Intel processor.",
+      "context_docs": [
+        "swg21507587",
+        "swg1PM81098",
+        "swg21903203"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21507587"
+      ],
+      "prompt_tokens": 3262,
+      "output_tokens": 512,
+      "seconds": 27.28
+    },
+    {
+      "id": "TRAIN_Q099",
+      "error": null,
+      "is_impossible": true,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": null,
+      "answer": "First determine how you use Rule Studio and Rule Team Server (RTS); if Rule Studio is the source of truth (Scenarios\u202f1 or\u202f2), open the existing v6.x rule project in Rule Studio\u202fv7, update each decision table and ruleflow (e.g., make a dummy change) and save, or run the Rule Studio migration plug\u2011in to convert",
+      "evidence": "3, 4",
+      "reference": "-",
+      "context_docs": [
+        "swg21592060",
+        "swg21591800",
+        "swg21590082"
+      ],
+      "cited_docs": [],
+      "gold_docs": [],
+      "prompt_tokens": 3304,
+      "output_tokens": 512,
+      "seconds": 28.4
+    },
+    {
+      "id": "TRAIN_Q367",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": 0.2634146341463414,
+      "answer": "Verify that the application name in all configuration files matches exactly (including case). Ensure the shared\u202f\\datacap\\datacap.xml\u202fcontains the retry attribute `<k name=\"tms\" ip=\"127.0.0.1\" port=\"2402\" retry=\"3\"/>`. Confirm the Taskmaster Application Manager\u2019s Service tab points to the shared\u202fdatacap.xml\u202f(and not a local copy). Make sure the identity used by the IIS Application Pool (or the Windows user running the Taskmaster Server service) has read permission to the shared folder and the configuration files. If everything looks correct, generate a Taskmaster Server log to view the actual connection string and test a thick\u2011client login on the server machine using a local Administrator account.",
+      "evidence": "Sources\u202f1\u202fand\u202f2 describe the same Datacap version and the \u201cunable to connect to admin database\u201d error that prevents logging into Datacap Studio and TMWeb.",
+      "reference": "If this is a new server where Datacap has never been run and encryption has not been set up at all, follow the instructions at Exporting encryption keys [http://www.ibm.com/support/knowledgecenter/SSZRWV_9.0.1/com.ibm.dc.install.doc/dcain011_copyto_cs1.htm].\n\n\nIf this is an existing server or a new server where the previous steps have been completed, distribute the dc_ktf.xml file to the client folder for all clients that will be used following the instructions at Importing encryption keys to Datacap computers",
+      "context_docs": [
+        "swg21503322",
+        "swg21973739",
+        "swg21996187"
+      ],
+      "cited_docs": [
+        "swg21503322"
+      ],
+      "gold_docs": [
+        "swg21968549"
+      ],
+      "prompt_tokens": 2440,
+      "output_tokens": 512,
+      "seconds": 22.43
+    },
+    {
+      "id": "TRAIN_Q352",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "No source specifically addresses creating an application with the WebSphere Adapter for Flat File using a Hex05 delimiter.",
+      "reference": "The only complete solution at this time is to not process unicode characters that are not valid in XML. This can be done by not importing data fields that might contain such characters or by purging such characters from the incoming data source.",
+      "context_docs": [
+        "swg27024018",
+        "swg21434084",
+        "swg21512555"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21425772"
+      ],
+      "prompt_tokens": 2259,
+      "output_tokens": 167,
+      "seconds": 20.44
+    },
+    {
+      "id": "TRAIN_Q270",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.553191489361702,
+      "answer": "The error is a known limitation; to resolve it, add fewer than 1,000 people from the clipboard at one time (split the list into smaller batches).",
+      "evidence": "Source 1 directly addresses the error when adding more than 1000 people to a matter request.",
+      "reference": "To work around the limitation, when you add people from the clipboard, add fewer than 1000 people at one time.",
+      "context_docs": [
+        "swg27046675",
+        "swg1HE12432",
+        "swg1HE12427"
+      ],
+      "cited_docs": [
+        "swg27046675"
+      ],
+      "gold_docs": [
+        "swg27046675"
+      ],
+      "prompt_tokens": 1804,
+      "output_tokens": 322,
+      "seconds": 14.74
+    },
+    {
+      "id": "TRAIN_Q044",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 1,
+      "cited_precision": 0.0,
+      "invalid_citations": [],
+      "f1": 0.04651162790697674,
+      "answer": "Log in to IBM\u2019s License Key Center (see the \u201cAccessing the License Key Center\u201d documentation). Choose the SPSS product and version you purchased (e.g., SPSS\u202f25). If \u201cQuantity Available\u201d is shown, click **Generate**, select the desired quantity, and create a single code. If the quantity is\u202f0, click **view codes** to see the already\u2011generated authorization code. This will give you the 20\u2011character code you need to activate the software.",
+      "evidence": "Source\u202f1 describes how to obtain or generate an authorization code for an SPSS product when you do not have one.",
+      "reference": "For installation & licensing issues on Student version and Graduate pack, contact your vendor.",
+      "context_docs": [
+        "swg21968944",
+        "swg21976219",
+        "swg21483046"
+      ],
+      "cited_docs": [
+        "swg21968944"
+      ],
+      "gold_docs": [
+        "swg21592093"
+      ],
+      "prompt_tokens": 1865,
+      "output_tokens": 486,
+      "seconds": 16.76
+    },
+    {
+      "id": "TRAIN_Q470",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "Source\u202f1 discusses logout behavior for SSO but does not mention the Logout button being disabled.",
+      "reference": "IBM Content Navigator disables the Log Out option under SSO environments. However, under some SSO environments or desktop load scenarios, such as SPNEGO/Kerberos on a WebLogic Application Server, IBM Content Navigator enables the Log Out option.\n\n\n\n\nIf the Log Out option is enabled but does not work correctly in your SSO environment, you can remove the Log Out option by customizing the banner user session context menu that is used by your desktop configuration.",
+      "context_docs": [
+        "swg21599402",
+        "swg21599394",
+        "swg21645717"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg27042940"
+      ],
+      "prompt_tokens": 789,
+      "output_tokens": 244,
+      "seconds": 8.52
+    },
+    {
+      "id": "TRAIN_Q549",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": true,
+      "n_cited": 1,
+      "cited_precision": 1.0,
+      "invalid_citations": [],
+      "f1": 0.3666666666666667,
+      "answer": "The warning indicates required Linux libraries are missing\u2014usually the 32\u2011bit\u202fcompat\u2011libstdc++ or libstdc++ packages. Install the missing 32\u2011bit versions of these libraries (or have your system administrator add them) and then rerun launchpad.sh.",
+      "evidence": "Source\u202f1 describes the same end\u2011of\u2011file warning when running launchpad.sh on Linux.",
+      "reference": "Use the commands shown below to verify you have them installed, otherwise contact your Linux system administrator and installt these required libraries.",
+      "context_docs": [
+        "swg21985630",
+        "swg21288640",
+        "swg21619205"
+      ],
+      "cited_docs": [
+        "swg21985630"
+      ],
+      "gold_docs": [
+        "swg21985630"
+      ],
+      "prompt_tokens": 1919,
+      "output_tokens": 349,
+      "seconds": 16.39
+    },
+    {
+      "id": "TRAIN_Q127",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": true,
+      "gold_in_context": true,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.09677419354838708,
+      "answer": "The \u201cFailed to process response",
+      "evidence": "Sources 1\u20112 discuss the \u201cFailed to process response headers\u201d error being caused by a closed or timed\u2011out persistent connection; Sources 3\u20114 explain that DataPower\u2019s persistent timeout is governed by an internal 15\u2011second timer that overrides the configured Back Side Persistent Timeout.",
+      "reference": "In almost every event, this error is caused by a connection failure.\nThe error is correct, the service did not receive any response headers or data. The key to help confirm this is to increase the log level to debug. This will allow you to see the network debug errors around the context of the service error.",
+      "context_docs": [
+        "swg21292808",
+        "swg21469404",
+        "swg21673208"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21292808"
+      ],
+      "prompt_tokens": 1941,
+      "output_tokens": 512,
+      "seconds": 18.29
+    },
+    {
+      "id": "TRAIN_Q387",
+      "error": null,
+      "is_impossible": false,
+      "predicted_answerable": false,
+      "gold_in_context": false,
+      "cited_gold": false,
+      "n_cited": 0,
+      "cited_precision": null,
+      "invalid_citations": [],
+      "f1": 0.0,
+      "answer": "",
+      "evidence": "6",
+      "reference": "\"When using compressed references, the size of the field used in the Java object for the Class Pointer and the Monitor/Lock is 32 bits instead of the 64bits that would be available in non-compressed mode. Because we are using 32 bits to store the location of these, and they are located in native (non-Java heap) memory, they must be allocated in the first 4GB of the address space - the maximum range we can address with the 32 bits.\" ~IBM Java Development Team \n\nIf the Java heap itself is small (-Xmx), the JVM may allocate it in the lower 4GB of address space along with the Class Pointers and Monitors/Locks. If these Class Pointers, Monitors/Locks and Java heap (if included) cannot fit in the lower 4GB, a native out of memory (NOOM) [http://www.ibm.com/developerworks/library/j-nativememory-linux/] will be thrown.",
+      "context_docs": [
+        "swg2C1000012",
+        "swg21701446",
+        "swg21617028"
+      ],
+      "cited_docs": [],
+      "gold_docs": [
+        "swg21660890"
+      ],
+      "prompt_tokens": 2392,
+      "output_tokens": 270,
+      "seconds": 20.73
+    }
+  ]
+}

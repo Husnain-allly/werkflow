@@ -16,7 +16,7 @@ const KPIS = [
   ["28,481", "IBM technotes indexed"],
   ["71%", "right doc in top 5 (hybrid)"],
   ["84%", "abstains when there is no answer"],
-  ["€0", "local models, no API"],
+  ["€0", "per question: open models"],
 ];
 
 export default function AskPage() {
