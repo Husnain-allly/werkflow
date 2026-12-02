@@ -126,7 +126,7 @@ export default function AboutPage() {
       <Card>
         <CardTitle>Built by</CardTitle>
         <div className="flex flex-wrap items-center gap-5">
-          <Avatar size={72} />
+          <Avatar size={104} />
           <div className="flex-1">
             <p className="text-lg font-semibold">{PROFILE.name}</p>
             <p className="text-muted">

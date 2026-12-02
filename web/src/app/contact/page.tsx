@@ -21,7 +21,7 @@ export default function ContactPage() {
       <div className="grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-2">
           <div className="flex flex-col items-center text-center">
-            <Avatar size={128} />
+            <Avatar size={200} />
             <h2 className="mt-4 text-xl font-semibold">{PROFILE.name}</h2>
             <p className="text-accent">{PROFILE.role}</p>
             <p className="mt-1 text-sm text-muted">{PROFILE.study}</p>
