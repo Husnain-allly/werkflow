@@ -12,6 +12,6 @@ export const PROFILE = {
   photo: "/me.jpg" as string | null,
   github: "https://github.com/Husnain-allly",
   linkedin: "https://www.linkedin.com/in/husnain-ali-fullstack",
-  email: "", // optional
+  email: "husnainali2721@gmail.com",
   repo: "https://github.com/Husnain-allly/werkflow",
 };
