@@ -7,6 +7,8 @@ const LINKS = [
   { href: "/", label: "Ask" },
   { href: "/inbox", label: "Support inbox" },
   { href: "/evaluation", label: "Evaluation" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Nav() {
@@ -35,7 +37,7 @@ export function NavBar({ path }: { path: string | null }) {
             <span className="hidden text-[11px] text-muted sm:block">Technical Knowledge Copilot</span>
           </span>
         </Link>
-        <ul className="flex gap-1 text-sm">
+        <ul className="flex flex-wrap gap-1 text-sm">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link
@@ -50,7 +52,7 @@ export function NavBar({ path }: { path: string | null }) {
             </li>
           ))}
         </ul>
-        <div className="ml-auto hidden items-center gap-3 md:flex">
+        <div className="ml-auto hidden items-center gap-3 lg:flex">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-good" aria-hidden />
             Runs locally · €0 per query

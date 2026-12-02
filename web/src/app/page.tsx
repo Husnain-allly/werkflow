@@ -88,7 +88,7 @@ export default function AskPage() {
       </Card>
 
       <div>
-        <p className="mb-2 text-xs font-medium text-muted">Try an example</p>
+        <p className="mb-2 text-sm font-medium text-muted">Try an example</p>
         <div className="grid gap-3 md:grid-cols-3">
           {EXAMPLES.map((ex) => (
             <button
@@ -98,7 +98,7 @@ export default function AskPage() {
               className="group flex flex-col items-start rounded-xl border border-border bg-surface p-3 text-left transition hover:border-accent hover:shadow-sm disabled:opacity-50"
             >
               <span
-                className={`text-[11px] font-semibold uppercase tracking-wide ${ex.tag === "Out of scope" ? "text-warn" : "text-accent"}`}
+                className={`text-xs font-semibold ${ex.tag === "Out of scope" ? "text-warn" : "text-accent"}`}
               >
                 {ex.tag}
               </span>
@@ -118,7 +118,7 @@ export default function AskPage() {
       {result && <AnswerView result={result} />}
       {!result && !loading && !error && (
         <section>
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted">How it works</h2>
+          <h2 className="mb-3 text-[15px] font-semibold">How it works</h2>
           <HowItWorks />
         </section>
       )}
@@ -140,7 +140,7 @@ function AnswerView({ result }: { result: AskResponse }) {
             Answer
           </CardTitle>
           {result.answerable ? (
-            <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{result.answer}</p>
+            <p className="readable whitespace-pre-wrap text-[1.02rem]">{result.answer}</p>
           ) : (
             <div className="rounded-xl border border-warn/30 bg-warn-soft p-4">
               <p className="font-medium text-warn">Not found in the documentation</p>

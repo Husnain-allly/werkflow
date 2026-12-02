@@ -51,7 +51,7 @@ export function TicketView() {
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card>
           <CardTitle>Customer message</CardTitle>
-          <p className="max-h-[28rem] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed">{ticket.body}</p>
+          <p className="readable max-h-[30rem] overflow-y-auto whitespace-pre-wrap text-[15px]">{ticket.body}</p>
         </Card>
 
         <div className="space-y-6">
@@ -130,7 +130,7 @@ function DraftCard({ draft, onDecided }: { draft: Draft; onDecided: () => void }
         onChange={(e) => setText(e.target.value)}
         readOnly={!pending}
         rows={12}
-        className="w-full resize-y rounded-lg border border-border bg-background p-3 text-sm leading-relaxed outline-none focus:border-accent read-only:opacity-80"
+        className="w-full resize-y rounded-lg border border-border bg-background p-3.5 text-[15px] leading-7 outline-none focus:border-accent read-only:opacity-80"
       />
       {draft.citations.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-muted">

@@ -36,7 +36,7 @@ export function HowItWorks({ running = false }: { running?: boolean }) {
             <Dot state={running ? (i === 0 ? "running" : "idle") : "idle"} n={i + 1} />
             <h3 className="text-sm font-semibold">{s.title}</h3>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-muted">{s.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
         </li>
       ))}
     </ol>

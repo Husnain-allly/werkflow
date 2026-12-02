@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-border bg-surface p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${className}`}>
+    <section className={`rounded-2xl border border-border bg-surface p-5 shadow-[0_1px_3px_rgba(40,30,10,0.05)] ${className}`}>
       {children}
     </section>
   );
@@ -13,7 +13,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 export function CardTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{children}</h2>
+      <h2 className="text-[15px] font-semibold">{children}</h2>
       {aside}
     </div>
   );
@@ -24,9 +24,9 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
     <div className="relative">
       <div className="hero-grid pointer-events-none absolute -inset-x-5 -top-8 h-48" aria-hidden />
       <div className="relative">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{eyebrow}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        {children && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">{children}</div>}
+        <p className="text-sm font-medium text-accent">{eyebrow}</p>
+        <h1 className="mt-1.5 text-3xl font-semibold tracking-tight sm:text-[2.1rem] sm:leading-tight">{title}</h1>
+        {children && <div className="readable mt-3 text-[1.02rem] text-muted">{children}</div>}
       </div>
     </div>
   );
@@ -73,7 +73,7 @@ export function StatusBadge({ status }: { status: string }) {
 export function Stat({ value, label, hint, tone = "default" }: { value: string; label: string; hint?: string; tone?: "default" | "accent" | "good" }) {
   const color = { default: "text-foreground", accent: "text-accent", good: "text-good" }[tone];
   return (
-    <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+    <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_3px_rgba(40,30,10,0.05)]">
       <p className={`text-3xl font-semibold tabular-nums tracking-tight ${color}`}>{value}</p>
       <p className="mt-1 text-sm font-medium">{label}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
@@ -96,4 +96,27 @@ export function Spinner({ label }: { label: string }) {
       {label}
     </span>
   );
+}
+
+const KEEP_UPPER = new Set([
+  "IBM", "WAS", "MQ", "DB2", "SQL", "HTTP", "HTTPS", "SSL", "TLS", "API", "JVM", "JDK", "JRE", "AIX", "LDAP", "ESB",
+  "BPM", "JDBC", "URL", "XML", "JSON", "CPU", "GUI", "CLI", "ID", "OS", "DASH", "FP", "IIB", "ITCAM", "TSM", "ODM",
+  "HSM", "SAML", "SSO", "UNIX", "PDF", "DNS", "TCP", "IP", "NFS", "CICS", "IMS", "JMS", "JSP", "EJB", "SOAP", "REST",
+]);
+
+/** Technote titles are often ALL CAPS; convert those to sentence case, keeping codes and acronyms. */
+export function readableTitle(title: string): string {
+  const letters = title.replace(/[^A-Za-z]/g, "");
+  const upper = letters.replace(/[^A-Z]/g, "");
+  if (letters.length < 12 || upper.length / letters.length < 0.8) return title;
+  const out = title
+    .split(/(\s+)/)
+    .map((w) => {
+      const core = w.replace(/[^A-Za-z0-9]/g, "");
+      if (!core || /\d/.test(w) || KEEP_UPPER.has(core)) return w;
+      return w.toLowerCase();
+    })
+    .join("");
+  const i = out.search(/[A-Za-z]/);
+  return i < 0 ? out : out.slice(0, i) + out[i].toUpperCase() + out.slice(i + 1);
 }

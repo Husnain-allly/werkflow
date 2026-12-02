@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, type DocumentOut, type Source } from "@/lib/api";
-import { ErrorBox, Spinner } from "./ui";
+import { ErrorBox, Spinner, readableTitle } from "./ui";
 
 export function SourceList({ sources }: { sources: Source[] }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function SourceList({ sources }: { sources: Source[] }) {
                 {sources.filter((x) => x.doc_id === s.doc_id).map((x) => x.number).join(",")}
               </span>
               <span className="flex-1">
-                <span className="block text-sm font-medium leading-snug">{s.title}</span>
+                <span className="block text-sm font-medium leading-snug" title={s.title}>{readableTitle(s.title)}</span>
                 <span className="font-mono text-xs text-muted">{s.doc_id}</span>
               </span>
               {s.cited && (
@@ -60,7 +60,7 @@ function DocumentDrawer({ docId, onClose }: { docId: string; onClose: () => void
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">IBM technote · <span className="font-mono normal-case">{docId}</span></p>
-            <h2 className="text-lg font-semibold">{doc?.title ?? "Loading…"}</h2>
+            <h2 className="text-lg font-semibold">{doc ? readableTitle(doc.title) : "Loading…"}</h2>
           </div>
           <button onClick={onClose} className="rounded-lg border border-border px-2.5 py-1 text-sm text-muted hover:text-foreground" aria-label="Close">
             Close ✕
@@ -68,7 +68,7 @@ function DocumentDrawer({ docId, onClose }: { docId: string; onClose: () => void
         </div>
         {error && <ErrorBox message={error} />}
         {!doc && !error && <Spinner label="Loading document" />}
-        {doc && <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">{doc.text}</pre>}
+        {doc && <pre className="readable whitespace-pre-wrap font-sans text-[15px]">{doc.text}</pre>}
       </aside>
     </div>
   );

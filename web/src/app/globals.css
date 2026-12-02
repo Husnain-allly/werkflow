@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f7f9;
-  --surface: #ffffff;
-  --foreground: #14161a;
-  --muted: #5f6672;
-  --border: #e3e6eb;
-  --accent: #2563eb;
-  --accent-soft: #eaf1fe;
-  --good: #15803d;
-  --good-soft: #e9f7ee;
-  --warn: #b45309;
-  --warn-soft: #fdf4e3;
-  --bad: #b91c1c;
-  --bad-soft: #fdecec;
+  --background: #f6f5f1;
+  --surface: #fffefb;
+  --foreground: #23272e;
+  --muted: #5d6470;
+  --border: #e6e2da;
+  --accent: #2f62c4;
+  --accent-soft: #ebf0fa;
+  --good: #23784a;
+  --good-soft: #e8f4ec;
+  --warn: #a75a12;
+  --warn-soft: #fbf1e4;
+  --bad: #b23b3b;
+  --bad-soft: #fbeceb;
 }
 
 @theme inline {
@@ -36,31 +36,46 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0e1014;
-    --surface: #161a20;
-    --foreground: #eceef2;
-    --muted: #9aa3b2;
-    --border: #272c35;
-    --accent: #5b9bff;
-    --accent-soft: #15233b;
-    --good: #4ade80;
-    --good-soft: #10261a;
-    --warn: #fbbf24;
-    --warn-soft: #2a2010;
-    --bad: #f87171;
-    --bad-soft: #2c1414;
+    --background: #15171b;
+    --surface: #1c1f24;
+    --foreground: #e4e2dc;
+    --muted: #a2a7b0;
+    --border: #2c3038;
+    --accent: #7fa8f0;
+    --accent-soft: #1d2a40;
+    --good: #7fcf9b;
+    --good-soft: #17281e;
+    --warn: #e8b465;
+    --warn-soft: #2b2317;
+    --bad: #ee9090;
+    --bad-soft: #2e1b1b;
   }
+}
+
+html {
+  font-size: 16.5px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Long text: comfortable measure and spacing. */
+.readable {
+  max-width: 70ch;
+  line-height: 1.75;
+}
+.readable p + p {
+  margin-top: 0.9em;
 }
 
 /* Faint dot grid behind page headers. */
 .hero-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 14%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
   mask-image: linear-gradient(to bottom, black, transparent);
 }

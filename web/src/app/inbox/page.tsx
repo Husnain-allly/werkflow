@@ -53,7 +53,7 @@ export default function InboxPage() {
 
       {error && <ErrorBox message={error} />}
       <Card className="overflow-hidden p-0">
-        <div className="flex items-center gap-4 border-b border-border bg-background/60 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
+        <div className="flex items-center gap-4 border-b border-border bg-background/60 px-5 py-2.5 text-xs font-semibold text-muted">
           <span className="w-24 shrink-0">Ticket</span>
           <span className="flex-1">Subject</span>
           <span>Status</span>

@@ -57,7 +57,7 @@ export default function EvaluationPage() {
           <table className="w-full text-sm">
             <caption className="sr-only">Retrieval results</caption>
             <thead>
-              <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+              <tr className="border-b border-border text-left text-xs font-semibold text-muted">
                 <th className="py-2 pr-4 pl-2 font-medium">Retriever</th>
                 <th className="py-2 pr-4 font-medium">Recall@5</th>
                 <th className="py-2 pr-4 font-medium text-right">Recall@1</th>
@@ -121,7 +121,7 @@ function GateTable({ before, after, skipped }: { before: GateMetrics; after: Gat
       <table className="w-full text-sm">
         <caption className="sr-only">Confidence gate before and after</caption>
         <thead>
-          <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
+          <tr className="border-b border-border text-left text-xs font-semibold text-muted">
             <th className="py-2 pr-4 font-medium">Metric</th>
             <th className="py-2 pr-4 text-right font-medium">LLM only</th>
             <th className="py-2 text-right font-medium">Gate + LLM</th>
